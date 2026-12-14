@@ -1219,7 +1219,7 @@ function treeMesh(T){const W=Mesh(),Lf=Mesh();seed=T.sd*7+3;const h=RR(5.5,7.5),
     const ids=q.map((pp,k)=>vtx(Lf,pp,[[0,0],[1,0],[1,1],[0,1]][k],18,i*1.37));quad(Lf,ids[0],ids[1],ids[2],ids[3]);}
   finishNormals(W);finishNormals(Lf);return [upload(W),upload(Lf)];}
 const STUMPS=[];function stump(T){const M=Mesh();const P=[],UV=[];for(let i=0;i<=3;i++){const y=-.15+i*.17;const row=[],ur=[];for(let j=0;j<=12;j++){const a=j/12*6.2832,r=.24-.02*i;row.push([T.x+Math.cos(a)*r,T.y+y+(i===3?.05*h2(j,T.sd):0),T.z+Math.sin(a)*r]);ur.push([j/12*1.3,y]);}P.push(row);UV.push(ur);}grid(M,P,UV,8,T.sd,true);
-  const cap=[],cu=[];for(let i=0;i<=1;i++){const row=[],ur=[];for(let j=0;j<=12;j++){const a=j/12*6.2832,r=i?0:.22;row.push([T.x+Math.cos(a)*r,T.y+.37,T.z+Math.sin(a)*r]);ur.push([Math.cos(a)*r,Math.sin(a)*r]);}cap.push(row);cu.push(ur);}grid(M,cap,cu,20,1);finishNormals(M);STUMPS.push(upload(M));}
+  const cap=[],cu=[];for(let i=0;i<=1;i++){const row=[],ur=[];for(let j=0;j<=12;j++){const a=j/12*6.2832,r=i?0:.22;row.push([T.x+Math.cos(a)*r,T.y+.37,T.z+Math.sin(a)*r]);ur.push([Math.cos(a)*r,Math.sin(a)*r]);}cap.push(row);cu.push(ur);}grid(M,cap,cu,20,1);finishNormals(M);STUMPS.push(Object.assign(upload(M),{x:T.x,z:T.z}));}
 // vines hanging from the giants around the clearing, and an old rope under the barn roof
 const VINES=[];{seed=1301;for(const t of BIGT.slice(0,8)){const a=Math.atan2(HZ-t[1],HX+4-t[0])+RR(-.5,.5);const off=t[2]*1.3+RR(.4,.9);const x=t[0]+Math.cos(a)*off,z=t[1]+Math.sin(a)*off;VINES.push({id:'v'+VINES.length,x,z,top:heightAt(x,z)+RR(8,12),bot:heightAt(x,z)+RR(.45,.8),k:'vine',sd:VINES.length});}
   const rx=BX-1.1+HX,rz=BZ+1.55+HZ;VINES.push({id:'rope',x:rx,z:rz,top:HY+groundAtL(BX,BZ)+2.05,bot:heightAt(rx,rz)+.75,k:'rope',sd:99});}
@@ -1241,6 +1241,7 @@ const SEGS=[[-2.15,-2.47,2.15,-2.47],[-2.12,-2.5,-2.12,2.5],[-2.15,2.47,-1.36,2.
 const SEGR=[[2.12,.9,2.12,2.5],[.5,2.47,2.15,2.47]].map(s=>[s[0]+HX,s[1]+HZ,s[2]+HX,s[3]+HZ]);
 const TRUNK=[FALL.a[0]+HX,FALL.a[2]+HZ,FALL.b[0]+HX,FALL.b[2]+HZ];
 function collide(p){const push=(cx,cz,r)=>{const dx=p[0]-cx,dz=p[1]-cz,d=Math.hypot(dx,dz);if(d<r&&d>1e-5){p[0]=cx+dx/d*r;p[1]=cz+dz/d*r;}};
+  for(const T of CHOP)if(T.w&&T.st==='up'&&Math.abs(T.x-p[0])<1&&Math.abs(T.z-p[1])<1)push(T.x,T.z,.5);
   if(Math.hypot(p[0]-HX-4,p[1]-HZ)>22&&Math.hypot(p[0]-BOAT.x,p[1]-BOAT.z)>8)return;
   for(const c of CIRC)push(c[0],c[1],c[2]+.28);for(const T of CHOP)if(T.st==='up')push(T.x,T.z,.5);
   for(const s of [...SEGS,...(INVS.cabin?SEGR:[]),TRUNK]){const r=s===TRUNK?FALL.r+.3:.3;const ax=s[0],az=s[1],bx=s[2],bz=s[3];const t=cl(((p[0]-ax)*(bx-ax)+(p[1]-az)*(bz-az))/((bx-ax)**2+(bz-az)**2),0,1);push(ax+(bx-ax)*t,az+(bz-az)*t,r);}
@@ -1646,6 +1647,16 @@ function pickMesh(q){const M=Mesh();const g=groundAt(q.x,q.z);const a=h2(q.x,q.z
   else if(q.k==='fruit'){for(let i=0;i<3;i++){const cx=at((i-1)*.12,.06,(i%2)*.08);const P=[],UV=[];for(let j=0;j<=6;j++){const row=[],ur=[];for(let k2=0;k2<=8;k2++){const th=j/6*Math.PI,ph=k2/8*6.283;row.push([cx[0]+.06*Math.sin(th)*Math.cos(ph),cx[1]+.06*Math.cos(th),cx[2]+.06*Math.sin(th)*Math.sin(ph)]);ur.push([k2/8,j/6]);}P.push(row);UV.push(ur);}grid(M,P,UV,15,i,true);}}
   finishNormals(M);return upload(M);}
 for(const q of PICK)if(!INVS.got.includes(q.id))q.g=pickMesh(q);
+// ---- the whole island is stocked: branches, fronds, fibre, stones, fruit and the odd log lie everywhere on the jungle floor,
+// about one thing every ten metres, so a short look round always finds something; what you take grows back after two days.
+// Their meshes are made only when you come near (a few per frame) and kept after that.
+const WOK=(x,z)=>{const h=heightAt(x,z);if(h<1.1||h>48)return false;try{if(slopeAt(x,z)>.6)return false;}catch(e){}try{if(riverDist(x,z)<2.5)return false;}catch(e){}
+  const L=window.__LAKE;if(L&&Math.hypot(x-L.x,z-L.z)<L.r*1.6&&h<L.wl+.8)return false;if(Math.hypot(x-HX-4,z-HZ)<16||Math.hypot(x-BOAT.x,z-BOAT.z)<9)return false;return true;};
+{seed=4711;const N={branch:700,frond:600,fiber:500,stone:450,fruit:350,log:150};let id=0;
+  for(const k in N)for(let i=0;i<N[k];i++){for(let t=0;t<30;t++){const a=R()*6.2832,r=Math.sqrt(R())*262;const x=Math.cos(a)*r,z=Math.sin(a)*r;if(!WOK(x,z))continue;PICK.push({id:'w'+(id++),k,x,z,w:1,g:null});break;}}}
+INVS.wgot=INVS.wgot||{};
+const wTaken=q=>{const t=INVS.wgot[q.id];if(t==null)return false;if((INVS.gt||0)-t>2*DAYLEN){delete INVS.wgot[q.id];return false;}return true;};
+function streamPicks(eye){let b=0;for(const q of PICK){if(!q.w)continue;const d=Math.abs(q.x-eye[0])+Math.abs(q.z-eye[2]);if(d>70)continue;if(!q.g&&!q.mesh&&b<5&&!wTaken(q)){q.mesh=pickMesh(q);b++;}q.g=q.mesh&&!wTaken(q)?q.mesh:null;}}
 // ---- placed traps ----
 function trapMesh(kind,x,z,yaw){const M=Mesh();const g=groundAt(x,z);
   if(kind==='ptrap'){// a cage of lashed branches 1.3 x .8 x 1.05 m; the door at the +x end drops when the bird goes in
@@ -1731,7 +1742,11 @@ const INV={draw(vp,eye){common(pW,vp,eye);for(const q of PICK)if(q.g){bindMesh(p
 window.__bag=()=>{renderBag();bagEl.style.display='flex';};window.__give=()=>{for(const k in MATS)INVS.m[k]=(INVS.m[k]||0)+10;renderBag();updateHud();};
 
 axeTaken=!!INVS.found.axe;
-for(const T of CHOP){if((INVS.felled||[]).includes(T.id)){T.st='gone';stump(T);}else [T.g,T.gl]=treeMesh(T);}
+{seed=5303;const W=[];let n=0;for(let t=0;t<20000&&n<500;t++){const a=R()*6.2832,r=Math.sqrt(R())*255;const x=Math.cos(a)*r,z=Math.sin(a)*r;if(!WOK(x,z))continue;
+    if(IPL.hit&&IPL.hit(x,z,1.4))continue;if(W.some(p=>Math.abs(p[0]-x)<7&&Math.abs(p[1]-z)<7))continue;W.push([x,z]);CHOP.push({id:'w'+t,x,z,y:heightAt(x,z),hits:0,st:'up',ang:0,av:0,dir:[1,0],shake:0,sd:3000+t,w:1});n++;}}
+for(const T of CHOP){if((INVS.felled||[]).includes(T.id)){T.st='gone';if(!T.w)stump(T);else T.stumpLater=1;}else if(!T.w)[T.g,T.gl]=treeMesh(T);}
+function streamTrees(eye){let b=0;for(const T of CHOP){if(!T.w)continue;const d=Math.abs(T.x-eye[0])+Math.abs(T.z-eye[2]);if(d>110)continue;
+  if(T.stumpLater&&b<2){T.stumpLater=0;stump(T);b++;}if(T.st!=='gone'&&!T.g&&b<1){[T.g,T.gl]=treeMesh(T);b++;}}}
 for(const V of VINES){V.st=(INVS.vines||[]).includes(V.id)?'gone':'up';V.drop=0;if(V.st==='up')V.g=vineMesh(V);}
 const JPW=toW(add(JPOS,[0,.05,0])),AXEPOSW=toW(add(AX1,[0,.05,0]));
 // ---------- the axe in his hand: built at his rest pose, carried by the right hand's skin matrix ----------
@@ -1760,11 +1775,11 @@ function attack(){const sv=window.__sv,fp=FP();if(!sv||!fp||sv.busy()||STATE!=='
   punchSide^=1;sv.act(punchSide?'punchR':'punchL',.58,.36,()=>whoosh(true));}
 atkBtn.addEventListener('click',attack);addEventListener('keydown',e=>{if(e.code==='KeyF')attack();if(e.code==='KeyE'){e.preventDefault();doAction();}});
 function nearest(){const fp=FP(),sv=window.__sv;if(!fp||!sv)return null;const yaw=sv.ME.yaw;const fwd=[Math.sin(yaw),Math.cos(yaw)];let best=null,bd=1e9;
-  const nearTrap=INVS.ptrap&&Math.hypot(fp.x-INVS.ptrap.x,fp.z-INVS.ptrap.z)<6;if(Math.hypot(fp.x-HX-4,fp.z-HZ)>30&&Math.hypot(fp.x-BOAT.x,fp.z-BOAT.z)>16&&!nearTrap)return null;
+  const nearTrap=INVS.ptrap&&Math.hypot(fp.x-INVS.ptrap.x,fp.z-INVS.ptrap.z)<6;
   const cand=(o,x,z,reach)=>{const dx=x-fp.x,dz=z-fp.z,d=Math.hypot(dx,dz);if(d>reach)return;const facing=d<.3?1:(dx*fwd[0]+dz*fwd[1])/d;const score=d-facing*.5+({tree:-.7,vine:-.6,axe:-.6,pick:-.4,book:-.5,fern:.35,repair:-.8,tame:-.9})[o.k];if(score<bd){bd=score;best=Object.assign(o,{x,z,d});}};
-  for(const T of CHOP)if(T.st==='up')cand({k:'tree',T,lab:'اقطع الشجرة '+T.hits+'/10',ic:'axe',y:T.y+1.3},T.x,T.z,1.75);
+  for(const T of CHOP)if(T.st==='up'&&Math.abs(T.x-fp.x)<3&&Math.abs(T.z-fp.z)<3)cand({k:'tree',T,lab:'اقطع الشجرة '+T.hits+'/10',ic:'axe',y:T.y+1.3},T.x,T.z,1.75);
   for(const V of VINES)if(V.st==='up')cand({k:'vine',V,lab:V.k==='rope'?'اسحب الحبل':'اسحب الليف',ic:V.k==='rope'?'rope':'fiber',y:V.bot+.6},V.x,V.z,1.4);
-  for(const q of PICK)if(q.g)cand({k:'pick',q,lab:'التقط '+MATS[q.k].n,ic:MATS[q.k].ic,y:heightAt(q.x,q.z)+.45},q.x,q.z,1.3);
+  for(const q of PICK)if(q.g&&Math.abs(q.x-fp.x)<2&&Math.abs(q.z-fp.z)<2)cand({k:'pick',q,lab:'التقط '+MATS[q.k].n,ic:MATS[q.k].ic,y:heightAt(q.x,q.z)+.45},q.x,q.z,1.3);
   {const FL=FERNX.list();if(FL)for(const q of FL)if(q.k==='clump'&&!q.cut&&Math.abs(q.x-fp.x)<1.2&&Math.abs(q.z-fp.z)<1.2)cand({k:'fern',q,lab:'اقطع السعف',ic:'frond',y:q.y+.9},q.x,q.z,1.05);}
   if(!axeTaken)cand({k:'axe',lab:'خذ الفأس',ic:'axe',y:AXEPOSW[1]+.15},AXEPOSW[0],AXEPOSW[2],1.4);
   if(!INVS.found.journal)cand({k:'book',lab:'خذ المذكرات',ic:'journal',y:JPW[1]+.2},JPW[0],JPW[2],1.6);
@@ -1778,7 +1793,7 @@ function doAction(){const sv=window.__sv;if(!sv||sv.busy()||STATE!=='play')retur
   if(c.k==='book'){sv.act('pick',1.0,.45,()=>{INVS.found.journal=1;saveInv();say('المذكرات في حقيبتك — افتحها من الحقيبة','journal');updateHud();},[JPW[0],JPW[2]]);return;}
   if(c.k==='tree'){if(INVS.hand!=='axe'){say(have('axe')?'أمسك الفأس من الحقيبة أولاً':'تحتاج فأساً لتقطع الشجرة','axe');return;}chopTree(c.T,'chop');return;}
   if(c.k==='vine'){const V=c.V;sv.act(INVS.hand==='axe'?'pull1':'pull',1.7,.88,()=>{V.st='drop';(INVS.vines=INVS.vines||[]).push(V.id);if(V.k==='rope'){INVS.made.rope=(INVS.made.rope||0)+1;say('+1 حبل ليف','rope');}else{INVS.m.fiber=(INVS.m.fiber||0)+3;say('+3 ليف','fiber');}saveInv();updateHud();},[V.x,V.z]);return;}
-  if(c.k==='pick'){const q=c.q;sv.act('pick',1.25,.5,()=>{INVS.m[q.k]=(INVS.m[q.k]||0)+pickAmt[q.k];INVS.got.push(q.id);q.g=null;saveInv();say('+'+pickAmt[q.k]+' '+MATS[q.k].n,MATS[q.k].ic);updateHud();},[q.x,q.z]);return;}
+  if(c.k==='pick'){const q=c.q;sv.act('pick',1.25,.5,()=>{INVS.m[q.k]=(INVS.m[q.k]||0)+pickAmt[q.k];if(q.w)INVS.wgot[q.id]=INVS.gt||0;else INVS.got.push(q.id);q.g=null;saveInv();say('+'+pickAmt[q.k]+' '+MATS[q.k].n,MATS[q.k].ic);updateHud();},[q.x,q.z]);return;}
   if(c.k==='fern'){const q=c.q;sv.act('cut',1.25,.5,()=>{q.cut=1;INVS.m.frond=(INVS.m.frond||0)+2;saveInv();say('+2 سعف','frond');updateHud();FERNX.cut(q);},[q.x,q.z]);return;}
   if(c.k==='axe'){sv.act('pick',1.25,.5,()=>{axeTaken=true;foundAxe();say('أخذت الفأس — صارت في يدك','axe');},[AXEPOSW[0],AXEPOSW[2]]);return;}}
 actBtn.addEventListener('click',doAction);
@@ -1927,21 +1942,22 @@ function update(){const now=performance.now()/1000,dt=Math.min(.05,lastNow?now-l
   const near=Math.hypot(fp.x-HX-4,fp.z-HZ)<45?[HX+4,HY,HZ]:Math.hypot(fp.x-BOAT.x,fp.z-BOAT.z)<30?[BOAT.x,BOAT.y,BOAT.z]:null;
   if(near&&(now-shT>2.5||!shC||shC[0]!==near[0])){shT=now;shC=near;shadowPass(near);}if(!near)shOn=0;}
 function draw(vp,eye,fw,T_){update();try{const W=WXGET(),d=window.__forceDay!=null?window.__forceDay:(W&&W.uDay?W.uDay[0]:1);FAIRIES.draw(vp,eye,T_,d);}catch(e){console.warn('fairies',e);}const fp=FP();if(!fp)return;
-  const nearH=Math.hypot(eye[0]-HX,eye[2]-HZ)<160,nearB=Math.hypot(eye[0]-BOAT.x,eye[2]-BOAT.z)<160;if(!nearH&&!nearB&&!CHIPS.length)return;
+  const nearH=Math.hypot(eye[0]-HX,eye[2]-HZ)<160,nearB=Math.hypot(eye[0]-BOAT.x,eye[2]-BOAT.z)<160;streamPicks(eye);streamTrees(eye);const TV=T2=>T2.st!=='gone'&&T2.g&&Math.abs(T2.x-eye[0])+Math.abs(T2.z-eye[2])<120;
   gl.disable(gl.CULL_FACE);
   common(pW,vp,eye);gl.uniform1f(pW.u.uCanK,0);if(nearB){bindMesh(pW,GBB);gl.drawElements(gl.TRIANGLES,GBB.c,GBB.t,0);}
   gl.uniform1f(pW.u.uCanK,1);
   if(nearH){for(const G of [GH,INVS.cabin?GR:GHF,...(INVS.found.journal?[]:[GJ]),...(axeTaken?[]:[GA])]){bindMesh(pW,G);gl.drawElements(gl.TRIANGLES,G.c,G.t,0);}
-    for(const T2 of CHOP)if(T2.st!=='gone'&&T2.g){gl.uniformMatrix4fv(pW.u.uM,false,treeM(T2));bindMesh(pW,T2.g);gl.drawElements(gl.TRIANGLES,T2.g.c,T2.g.t,0);}
-    gl.uniformMatrix4fv(pW.u.uM,false,I4);for(const S of STUMPS){bindMesh(pW,S);gl.drawElements(gl.TRIANGLES,S.c,S.t,0);}
     for(const V of VINES)if(V.st!=='gone'&&V.g){const d=V.st==='drop'?-V.drop*V.drop*9:0;gl.uniformMatrix4fv(pW.u.uM,false,[1,0,0,0,0,1,0,0,0,0,1,0,0,Math.max(d,-(V.top-V.bot)),0,1]);bindMesh(pW,V.g);gl.drawElements(gl.TRIANGLES,V.g.c,V.g.t,0);}
     gl.uniformMatrix4fv(pW.u.uM,false,I4);}
+  for(const T2 of CHOP)if(TV(T2)){gl.uniformMatrix4fv(pW.u.uM,false,treeM(T2));bindMesh(pW,T2.g);gl.drawElements(gl.TRIANGLES,T2.g.c,T2.g.t,0);}
+  gl.uniformMatrix4fv(pW.u.uM,false,I4);for(const S of STUMPS)if(S.x==null||Math.abs(S.x-eye[0])+Math.abs(S.z-eye[2])<90){bindMesh(pW,S);gl.drawElements(gl.TRIANGLES,S.c,S.t,0);}
   gl.uniform1f(pW.u.uCanK,0);for(const q of PICK)if(q.g&&Math.hypot(q.x-eye[0],q.z-eye[2])<60){bindMesh(pW,q.g);gl.drawElements(gl.TRIANGLES,q.g.c,q.g.t,0);}for(const p of PLACED){bindMesh(pW,p.g);gl.drawElements(gl.TRIANGLES,p.g.c,p.g.t,0);}
   const sv=window.__sv;const HAX=HAXf();if(HAX&&INVS.hand==='axe'&&sv&&sv.SVCH.B){gl.uniform1f(pW.u.uCanK,0);gl.uniformMatrix4fv(pW.u.uM,false,sv.SVCH.B.subarray(sv.SVCH.JI.RightHand*16,sv.SVCH.JI.RightHand*16+16));bindMesh(pW,HAX);gl.drawElements(gl.TRIANGLES,HAX.c,HAX.t,0);gl.uniformMatrix4fv(pW.u.uM,false,I4);}
   if(CHIPS.length){const M=Mesh();for(const c of CHIPS)obox(M,c.p,ROT(c.t*9,c.t*7,0),[.05,.012,.03],0,5);finishNormals(M);const G=upload(M);bindMesh(pW,G);gl.drawElements(gl.TRIANGLES,G.c,G.t,0);for(const b of [G.p,G.n,G.u,G.k,G.i])gl.deleteBuffer(b);}
   unbind(pW);
   if(nearH){common(pT,vp,eye);for(const G of [GT,INVS.cabin?GTR:GTF]){bindMesh(pT,G);gl.drawElements(gl.TRIANGLES,G.c,G.t,0);}unbind(pT);
-    common(pL,vp,eye);for(const T2 of CHOP)if(T2.st!=='gone'&&T2.gl){gl.uniformMatrix4fv(pL.u.uM,false,treeM(T2));bindMesh(pL,T2.gl);gl.drawElements(gl.TRIANGLES,T2.gl.c,T2.gl.t,0);}unbind(pL);}
+}
+  {common(pL,vp,eye);for(const T2 of CHOP)if(TV(T2)&&T2.gl){gl.uniformMatrix4fv(pL.u.uM,false,treeM(T2));bindMesh(pL,T2.gl);gl.drawElements(gl.TRIANGLES,T2.gl.c,T2.gl.t,0);}unbind(pL);}
   if(nearB){common(pC,vp,eye);gl.uniform1f(pC.u.uCanK,0);bindMesh(pC,GBC);gl.drawElements(gl.TRIANGLES,GBC.c,GBC.t,0);unbind(pC);}
   if(CUR&&book.style.display!=='flex'&&bagEl.style.display!=='flex')place(tgt,[CUR.x,CUR.y,CUR.z],vp);else tgt.style.display='none';}
 window.__g={days:n=>{INVS.gt=(INVS.gt||0)+n*DAYLEN;},mis:()=>INVS,callNow:()=>{INVS.gt=Math.max(INVS.gt,(INVS.tameAt||0)+DAYLEN);mountainCalls();},tame:()=>tameBird(),repair:()=>{INVS.cabin=1;INVS.mis=2;saveInv();},HX,HZ,BOAT,CHOP,VINES,PICK,INVS,doAction,attack,state:()=>STATE,goto:(x,z)=>{const fp=FP();fp.x=x;fp.z=z;fp.y=heightAt(x,z)+1.7;},hand:()=>{INVS.made.axe=Math.max(1,INVS.made.axe||0);INVS.hand='axe';window.__atk();},introAt:(s,t)=>{STATE=s;stT=t;},restart:()=>{if(STATE==='lie'||STATE==='pull'||!INVS.introDone)startIntro();},skip:()=>{STATE='play';subEl.style.opacity=0;INVS.introDone=1;saveInv();setUI(true);window.__sv.gp(null);}};

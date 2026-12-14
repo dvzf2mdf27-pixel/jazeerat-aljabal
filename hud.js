@@ -65,7 +65,7 @@ var run=el('<button id="runBtn" type="button" aria-label="جري">'+ICO.run+'</b
 var gear=el('<button id="gear" type="button" aria-label="الإعدادات">'+ICO.gear+'</button>');
 var gm=el('<div id="gearM"><button type="button" id="gmCam"></button><button type="button" id="gmSnd"></button></div>');
 var mb=el('<button id="misBtn" type="button" aria-label="المهمة">'+ICO.scroll+'</button>');
-var mn=el('<div id="mapN">ش</div>');var hint1=el('<div id="hint1">ابحث عن الموارد قرب الكوخ</div>');var hurt=el('<div id="hurt"></div>');var dead=el('<div id="dead"><span>سقطت سقطة قاتلة</span><small>تعود عند الكوخ…</small></div>');
+var mn=el('<div id="mapN">ش</div>');var hint1=el('<div id="hint1">الموارد في كل مكان بالغابة — ابحث حولك</div>');var hurt=el('<div id="hurt"></div>');var dead=el('<div id="dead"><span>سقطت سقطة قاتلة</span><small>تعود عند الكوخ…</small></div>');
 function mount(){[top,run,gear,gm,mb,mn,hint1,hurt,dead].forEach(function(n){document.body.appendChild(n);});}
 if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 
