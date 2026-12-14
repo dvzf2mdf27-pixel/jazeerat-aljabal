@@ -1944,7 +1944,7 @@ function draw(vp,eye,fw,T_){update();try{const W=WXGET(),d=window.__forceDay!=nu
     common(pL,vp,eye);for(const T2 of CHOP)if(T2.st!=='gone'&&T2.gl){gl.uniformMatrix4fv(pL.u.uM,false,treeM(T2));bindMesh(pL,T2.gl);gl.drawElements(gl.TRIANGLES,T2.gl.c,T2.gl.t,0);}unbind(pL);}
   if(nearB){common(pC,vp,eye);gl.uniform1f(pC.u.uCanK,0);bindMesh(pC,GBC);gl.drawElements(gl.TRIANGLES,GBC.c,GBC.t,0);unbind(pC);}
   if(CUR&&book.style.display!=='flex'&&bagEl.style.display!=='flex')place(tgt,[CUR.x,CUR.y,CUR.z],vp);else tgt.style.display='none';}
-window.__g={days:n=>{INVS.gt=(INVS.gt||0)+n*DAYLEN;},mis:()=>INVS,callNow:()=>{INVS.gt=Math.max(INVS.gt,(INVS.tameAt||0)+DAYLEN);mountainCalls();},tame:()=>tameBird(),repair:()=>{INVS.cabin=1;INVS.mis=2;saveInv();},HX,HZ,BOAT,CHOP,VINES,PICK,INVS,doAction,attack,state:()=>STATE,goto:(x,z)=>{const fp=FP();fp.x=x;fp.z=z;fp.y=heightAt(x,z)+1.7;},hand:()=>{INVS.made.axe=Math.max(1,INVS.made.axe||0);INVS.hand='axe';window.__atk();},introAt:(s,t)=>{STATE=s;stT=t;},restart:()=>{if(STATE==='lie'||STATE==='pull'||!INVS.introDone)startIntro();},skip:()=>{STATE='play';subEl.style.opacity=0;INVS.introDone=1;setUI(true);window.__sv.gp(null);}};
+window.__g={days:n=>{INVS.gt=(INVS.gt||0)+n*DAYLEN;},mis:()=>INVS,callNow:()=>{INVS.gt=Math.max(INVS.gt,(INVS.tameAt||0)+DAYLEN);mountainCalls();},tame:()=>tameBird(),repair:()=>{INVS.cabin=1;INVS.mis=2;saveInv();},HX,HZ,BOAT,CHOP,VINES,PICK,INVS,doAction,attack,state:()=>STATE,goto:(x,z)=>{const fp=FP();fp.x=x;fp.z=z;fp.y=heightAt(x,z)+1.7;},hand:()=>{INVS.made.axe=Math.max(1,INVS.made.axe||0);INVS.hand='axe';window.__atk();},introAt:(s,t)=>{STATE=s;stT=t;},restart:()=>{if(STATE==='lie'||STATE==='pull'||!INVS.introDone)startIntro();},skip:()=>{STATE='play';subEl.style.opacity=0;INVS.introDone=1;saveInv();setUI(true);window.__sv.gp(null);}};
 return {draw};
 
 })(gl,api,PL,heightAt,riverDist,slopeAt,setWx,FERNX,COMMON,prog,HALF,()=>WXV);}catch(e){console.warn('gamex',e,e.stack);}
@@ -2031,7 +2031,7 @@ function draw(vp,eye,fw,T_,fov,aspect){if(nTex<TN.length)return;const _cull=gl.i
     for(const n of BIG){const m=icnt[n];if(!m)continue;const P=PROTO[n],[bx,by]=SLOT[n];gl.uniform4f(impP.u.uPI,P.S,P.cy,bx/AT,by/AT);
       gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(impP.a.aQ);gl.vertexAttribPointer(impP.a.aQ,2,gl.FLOAT,false,0,0);inst(impP,IB[n],IC[n],m);
       instX.drawArraysInstancedANGLE(gl.TRIANGLES,0,6,m);uninst(impP);}}
-  try{if(SFX)SFX.draw(vp,eye,fw,T_);}catch(e){console.warn('sf trees',e);}try{if(MCX)MCX.draw(vp,eye,T_);}catch(e){console.warn('macaws',e);}try{AUD.update(eye,fw,T_);}catch(e){}
+  try{if(SFX)SFX.draw(vp,eye,fw,T_);}catch(e){console.warn('sf trees',e);}try{if(MCX)MCX.draw(vp,eye,T_,fw);}catch(e){console.warn('macaws',e);}try{AUD.update(eye,fw,T_);}catch(e){}
   try{if(GAMEX)GAMEX.draw(vp,eye,fw,T_);}catch(e){console.warn('gamex draw',e);}
   try{if(SMOKE)SMOKE.draw(vp,eye,fw,T_);}catch(e){console.warn('smoke',e);SMOKE=null;}
   gl.activeTexture(gl.TEXTURE0);if(_cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);gl.cullFace(_cf);if(_bl)gl.enable(gl.BLEND);else gl.disable(gl.BLEND);}
@@ -2278,8 +2278,9 @@ void main(){vec3 n=normalize(vN),V=normalize(uCam-vW);vec3 c=vC;float spk=.08,sh
       else s.legs=[0,1].map(i=>{const hip=mulP3(M,HIPS[i]);const sx=i?1:-1;const F=XV(hip,XV([0,-.07,0],XK(fw,.03)));return {hip,ank:XV(F,[0,.024,0]),F,fw,up,sideS:sx,g:{lift:true,curl:.45,gy:()=>-1e9}};});}
     if(b.perch)b.lastPerch=b.perch;s.sp=b.sp;return s;}
   let lastT=0;
-  function draw(vp,eye,T_){if(!st.ready||!TXB||!TXN)return;const now=performance.now()/1000,dt=Math.min(.05,lastT?now-lastT:0);lastT=now;
+  function draw(vp,eye,T_,fw){if(!st.ready||!TXB||!TXN)return;const now=performance.now()/1000,dt=Math.min(.05,lastT?now-lastT:0);lastT=now;
     const S=[];for(const b of B){if(b.story){if(b.dyn)b.dyn();b.yaw=b.perch.yaw;b.p=perchPos(b.perch,b.yaw,0);b.t=1e9;}else step(b,dt,T_);const d=Math.hypot(b.p[0]-eye[0],b.p[1]-eye[1],b.p[2]-eye[2]);if(d<160&&window.__rfSq&&Math.random()<dt*(b.st==='perch'?.035:.07)*(b.sp===5?3:b.sp===3?1.6:1))window.__rfSq(b.p,'call',b.sp);if(d>380)continue;const s=birdState(b,T_,eye);s.d=d;S.push(s);}
+    if(FLK){try{for(const s of FLK.update(dt,T_,eye))S.push(s);FLK.drawFar(vp,eye,fw||[0,0,-1],T_);}catch(e){if(!draw.warned){draw.warned=1;console.warn('flocks',e);}}}
     gl.useProgram(bP.p);gl.uniformMatrix4fv(bP.u.uVP,false,vp);gl.uniform3fv(bP.u.uSun,api.sun());gl.uniform3fv(bP.u.uCam,eye);setWx(bP);gl.uniform3fv(bP.u.uMn,MD.mn);gl.uniform3fv(bP.u.uMx,MD.mx);const uCl=gl.getUniformLocation(bP.p,'uC[0]');
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TXB);gl.uniform1i(bP.u.uBase,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,TXN);gl.uniform1i(bP.u.uNrmT,1);gl.disable(gl.CULL_FACE);
     for(const L of [L0,L1]){const list=S.filter(s=>(L===L0)===(s.d<28));if(!list.length)continue;
@@ -2300,6 +2301,143 @@ void main(){vec3 n=normalize(vN),V=normalize(uCam-vW);vec3 c=vC;float spk=.08,sh
       gl.bindBuffer(gl.ARRAY_BUFFER,FT.vb);gl.bufferData(gl.ARRAY_BUFFER,FT.v.subarray(0,o),gl.DYNAMIC_DRAW);
       for(const [n,s_,of] of [['aP',3,0],['aN',3,12],['aC',3,24]]){gl.enableVertexAttribArray(fP.a[n]);gl.vertexAttribPointer(fP.a[n],s_,gl.FLOAT,false,36,of);}
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,FT.ib);gl.drawElements(gl.TRIANGLES,FT.ix.length,gl.UNSIGNED_INT,0);offA(fP);}}
+  // ======== the great flocks: 2,400 more birds of all six kinds in groups of 3 to 9 ========
+  // they cross the island over the canopy, come down to the ground to walk and peck (often close to the player,
+  // so he can see them), and burst up all together when he comes too near. Far birds are one instanced draw of a
+  // light bird; the closest dozen or so are handed to the full scanned macaw above, with real walking feet.
+  const FLK=(()=>{
+    const NF=2400,SPW=[0,0,0,1,1,1,2,2,3,3,3,4,4,5,5,5,5];
+    const SIZE=[1,1,1.1,.72,.85,.56];
+    // per kind, 6 colours: head, body, wing inner, wing outer, tail, beak (sRGB)
+    const COL=[[.86,.1,.06],[.82,.08,.05],[.97,.76,.1],[.13,.3,.78],[.82,.1,.06],[.88,.84,.76],
+      [.14,.46,.82],[.96,.72,.12],[.12,.42,.84],[.1,.28,.72],[.12,.38,.8],[.1,.1,.1],
+      [.17,.27,.68],[.16,.25,.64],[.18,.3,.72],[.14,.22,.6],[.16,.26,.66],[.2,.2,.22],
+      [.78,.82,.22],[.32,.64,.22],[.85,.16,.1],[.2,.38,.66],[.3,.6,.2],[.82,.74,.6],
+      [.96,.96,.93],[.95,.95,.92],[.98,.92,.62],[.95,.95,.9],[.95,.94,.88],[.2,.2,.22],
+      [.18,.24,.7],[.32,.62,.22],[.97,.5,.1],[.3,.62,.2],[.3,.62,.2],[.95,.4,.2]].flat();
+    const LK=window.__LAKE;
+    const ok=(x,z)=>{const h=heightAt(x,z);if(h<1.4||h>60)return false;if(slopeAt&&slopeAt(x,z)>.55)return false;if(riverDist&&riverDist(x,z)<3.5)return false;
+      if(LK&&Math.hypot(x-LK.x,z-LK.z)<LK.r*1.7&&h<LK.wl+1)return false;if(deckAt&&deckAt(x,z)!==null)return false;return true;};
+    const player=()=>{try{const f=window.__EXH.fp;return [f.x,f.z,f.yaw];}catch(e){return [0,0,0];}};
+    const spot=(near)=>{for(let t=0;t<14;t++){let x,z;if(near){const pl=player();const a=-pl[2]*Math.PI/180+(R()-.5)*2.2,d=8+R()*16;x=pl[0]-Math.sin(-a)*d;z=pl[1]-Math.cos(-a)*d;
+        const y=pl[2]*Math.PI/180;const fx=-Math.sin(y),fz=-Math.cos(y);const ang=(R()-.5)*2.2;const ca=Math.cos(ang),sa=Math.sin(ang);x=pl[0]+(fx*ca-fz*sa)*d;z=pl[1]+(fx*sa+fz*ca)*d;}
+      else{const j=JUNG[Math.floor(R()*JUNG.length)];x=j[0]+(R()-.5)*24;z=j[1]+(R()-.5)*24;}if(ok(x,z))return [x,z];}return null;};
+    const F=[],M=[];let nNear=0;
+    // flocks
+    let made=0;while(made<NF){const n=Math.min(NF-made,3+Math.floor(R()*7));const sp=SPW[Math.floor(R()*SPW.length)];
+      const w=wpNear(null);const f={c:[w[0],0,w[2]],v:[0,0,0],hd:R()*6.28,st:'fly',t:20+R()*60,wp:wpNear(null,300),m:[],near:0};f.c[1]=alt(f.c[0],f.c[2])+18+R()*18;
+      for(let k=0;k<n;k++){const b={f,sp:R()<.85?sp:SPW[Math.floor(R()*SPW.length)],po:R()*6.28,ph:R()*6.28,yaw:f.hd,pitch:0,bank:0,fd:0,gl:0,
+          o:[(R()-.5)*7,(R()-.5)*3,(R()-.5)*7],p:[f.c[0],f.c[1],f.c[2]],v:[0,0,0],st:'fly',home:null,wt:null,wv:0,gait:0,idle:0,peck:0,gy:0};
+        b.p=[f.c[0]+b.o[0],f.c[1]+b.o[1],f.c[2]+b.o[2]];f.m.push(b);M.push(b);}
+      if(R()<.4){const g=spot(false);if(g)land(f,g,true);}
+      F.push(f);made+=n;}
+    function land(f,g,instant){f.st=instant?'ground':'down';f.L=g;f.t=instant?10+R()*50:30;
+      for(const b of f.m){let hx,hz,t=0;do{hx=g[0]+(R()-.5)*9;hz=g[1]+(R()-.5)*9;t++;}while(!ok(hx,hz)&&t<6);if(!ok(hx,hz)){hx=g[0];hz=g[1];}
+        b.home=[hx,hz];b.gy=heightAt(hx,hz);b.wt=null;b.idle=R()*2;
+        if(instant){b.st='ground';b.p=[hx,heightAt(hx,hz),hz];b.gy=b.p[1];b.fd=1;b.v=[0,0,0];b.yaw=R()*6.28;}else b.st='down';}}
+    function rise(f){f.st='up';f.t=6;f.c=[f.m[0].p[0],0,f.m[0].p[2]];f.c[1]=f.m[0].p[1];f.hd=R()*6.28;
+      for(const b of f.m){b.st='up';b.v=[Math.sin(b.yaw)*2.5,3.5+R()*1.5,Math.cos(b.yaw)*2.5];b.gl=0;}
+      const pl=player();if(window.__rfSq&&Math.hypot(f.c[0]-pl[0],f.c[2]-pl[1])<60)window.__rfSq(f.m[0].p,'take',f.m[0].sp);}
+    const wrap=a=>{while(a>Math.PI)a-=6.2832;while(a<-Math.PI)a+=6.2832;return a;};
+    function stepF(f,dt,T){f.t-=dt;const pl=player();
+      if(f.st==='fly'||f.st==='up'){if(!f.wp||Math.hypot(f.wp[0]-f.c[0],f.wp[2]-f.c[2])<25)f.wp=wpNear(f.c,300);
+        const h=alt(f.c[0],f.c[2])+16+10*Math.sin(T*.11+f.m[0].po);const dx=f.wp[0]-f.c[0],dz=f.wp[2]-f.c[2],dl=Math.hypot(dx,dz)||1;
+        const want=Math.atan2(dx,dz);f.hd+=wrap(want-f.hd)*Math.min(1,dt*.6);const sp=f.st==='up'?6:9;
+        f.v=[Math.sin(f.hd)*sp,xcl((h-f.c[1])*.5,-3,f.st==='up'?5:3),Math.cos(f.hd)*sp];f.c[0]+=f.v[0]*dt;f.c[1]+=f.v[1]*dt;f.c[2]+=f.v[2]*dt;
+        if(f.st==='up'&&f.t<0)f.st='fly';
+        if(f.st==='fly'&&f.t<0){const nearOK=nNear<3&&R()<.45;const g=spot(nearOK);if(g){land(f,g,false);f.near=nearOK?1:0;}else f.t=10;}}
+      else if(f.st==='down'){let all=true;for(const b of f.m)if(b.st!=='ground')all=false;if(all||f.t<0){f.st='ground';f.t=18+R()*40;for(const b of f.m)if(b.st!=='ground'){b.st='ground';b.p=[b.home[0],heightAt(b.home[0],b.home[1]),b.home[1]];b.gy=b.p[1];}}}
+      else if(f.st==='ground'){const d=Math.hypot(f.L[0]-pl[0],f.L[1]-pl[1]);if(d<5.5||f.t<0){f.near=0;rise(f);}}}
+    function stepB(b,dt,T,eyeD){const f=b.f;
+      if(b.st==='fly'||b.st==='up'){const c=Math.cos(f.hd),s=Math.sin(f.hd);
+        const tg=[f.c[0]+b.o[0]*c+b.o[2]*s+Math.sin(T*.7+b.po)*1.2,f.c[1]+b.o[1]+Math.sin(T*.9+b.po*2)*.8,f.c[2]-b.o[0]*s+b.o[2]*c+Math.cos(T*.6+b.po)*1.2];
+        if(b.st==='up'&&f.st==='fly')b.st='fly';
+        const k=b.st==='up'?.5:.9;const des=[(tg[0]-b.p[0])*k+f.v[0],(tg[1]-b.p[1])*k+f.v[1],(tg[2]-b.p[2])*k+f.v[2]];
+        const a=Math.min(1,dt*(b.st==='up'?1.2:1.6));for(let i=0;i<3;i++)b.v[i]+=(des[i]-b.v[i])*a;
+        b.fd=Math.max(0,b.fd-dt*3);b.gl=xlerp(b.gl,b.v[1]<-1||Math.sin(T*.3+b.po)>.6?1:0,Math.min(1,dt*2));
+        b.ph+=dt*(b.st==='up'?5.4:3.9)*(SIZE[b.sp]<.7?1.6:1)*6.2832*(1-b.gl*.97);}
+      else if(b.st==='down'){const gx=b.home[0],gz=b.home[1];
+        const dx=gx-b.p[0],dz=gz-b.p[2],dh=Math.hypot(dx,dz),dy=b.gy-b.p[1];const sp=xcl(dh*.6,1.2,8);
+        const des=[dx/(dh||1)*sp,xcl(dy*.9,-6,2)*(dh<12?1:.35),dz/(dh||1)*sp];const a=Math.min(1,dt*2);for(let i=0;i<3;i++)b.v[i]+=(des[i]-b.v[i])*a;
+        b.gl=xlerp(b.gl,dh>6?1:0,Math.min(1,dt*3));b.ph+=dt*(dh<4?5:3.6)*6.2832*(1-b.gl*.95);
+        if(dh<.35&&Math.abs(dy)<.25){b.st='ground';b.p=[gx,b.gy,gz];b.v=[0,0,0];b.idle=.5+R();}}
+      if(b.st==='fly'||b.st==='up'||b.st==='down'){b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.p[2]+=b.v[2]*dt;
+        const hv=Math.hypot(b.v[0],b.v[2]);if(hv>.3){const ny=Math.atan2(b.v[0],b.v[2]);const dy=wrap(ny-b.yaw);b.yaw+=dy*Math.min(1,dt*4);b.bank=xlerp(b.bank,xcl(-dy*1.2,-.6,.6),Math.min(1,dt*3));}
+        b.pitch=xlerp(b.pitch,xcl(b.v[1]/Math.max(hv+.5,1),-.6,.6),Math.min(1,dt*3));return;}
+      // on the ground: wander round its own patch, stop to look about and peck, then walk on
+      b.fd=Math.min(1,b.fd+dt*2.5);b.bank=0;
+      if(b.idle>0){b.idle-=dt;b.wv=0;if(b.peck>0)b.peck-=dt;else if(R()<dt*.5)b.peck=.6+R()*.8;return;}
+      if(!b.wt){const a=R()*6.28,r=.4+R()*2.2;const x=b.home[0]+Math.cos(a)*r,z=b.home[1]+Math.sin(a)*r;b.wt=ok(x,z)?[x,z]:[b.home[0],b.home[1]];}
+      const dx=b.wt[0]-b.p[0],dz=b.wt[1]-b.p[2],dl=Math.hypot(dx,dz);const want=Math.atan2(dx,dz),dyw=wrap(want-b.yaw);b.yaw+=dyw*Math.min(1,dt*5);
+      if(dl<.06){b.wt=null;b.idle=.8+R()*3.5;b.wv=0;return;}
+      b.wv=Math.abs(dyw)>.8?.06:.28*SIZE[b.sp]+.06;const st=Math.min(dl,b.wv*dt);b.p[0]+=Math.sin(b.yaw)*st;b.p[2]+=Math.cos(b.yaw)*st;b.gait+=dt*b.wv/(.085*SIZE[b.sp])*.6;
+      if(eyeD<70)b.p[1]=heightAt(b.p[0],b.p[2]);}
+    // ---- light bird for the distance: body, head, beak, long tail, two two-part wings; flapped and folded in the shader ----
+    const V=[],I=[];const vtx=(p,n,k,s)=>{V.push(p[0],p[1],p[2],n[0],n[1],n[2],k,s);return V.length/8-1;};
+    function ell(c,r,k,ri,se){const b=V.length/8;for(let i=0;i<=ri;i++){const th=i/ri*Math.PI;for(let j=0;j<se;j++){const ph=j/se*6.2832;const n=[Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)];
+        vtx([c[0]+n[0]*r[0],c[1]+n[1]*r[1],c[2]+n[2]*r[2]],n,k,i/ri);}}
+      for(let i=0;i<ri;i++)for(let j=0;j<se;j++){const a=b+i*se+j,bb=b+i*se+(j+1)%se;I.push(a,bb,bb+se,a,bb+se,a+se);}}
+    ell([0,0,0],[.07,.075,.17],0,6,8);ell([0,.075,.16],[.052,.052,.055],1,5,8);
+    {const b=V.length/8;const tip=[0,.045,.255];for(let j=0;j<6;j++){const a=j/6*6.2832;vtx([Math.cos(a)*.02,.06+Math.sin(a)*.02,.205],[Math.cos(a),Math.sin(a),.3],2,0);}vtx(tip,[0,-.4,1],2,1);
+      for(let j=0;j<6;j++)I.push(b+j,b+(j+1)%6,b+6);}
+    {const b=V.length/8;const P=[[-.035,-.005,-.13],[.035,-.005,-.13],[-.03,-.03,-.34],[.03,-.03,-.34],[-.008,-.055,-.56],[.008,-.055,-.56]];P.forEach((p,i)=>vtx(p,[0,1,0],3,Math.floor(i/2)/2));I.push(b,b+1,b+3,b,b+3,b+2,b+2,b+3,b+5,b+2,b+5,b+4);}
+    for(const sd of [-1,1]){const b=V.length/8;const S=[[0,.1,-.1],[.5,.08,-.12],[1,.0,-.05]];
+      for(const [u,f0,f1] of S){vtx([sd*(.05+u*.45),.03,.06+f0*.3],[0,1,0],4,u*sd);vtx([sd*(.05+u*.45),.03,f1*1.2-.02],[0,1,0],4,u*sd);}
+      I.push(b,b+1,b+3,b,b+3,b+2,b+2,b+3,b+5,b+2,b+5,b+4);}
+    const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
+    const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);const NI=I.length;
+    const FV=`attribute vec3 aP,aN;attribute vec2 aK;attribute vec4 iA,iB;uniform mat4 uVP;uniform vec3 uCol[36];uniform float uSz[6];varying vec3 vW,vN,vC;
+vec3 rx(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
+vec3 rz(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);}
+vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+void main(){int sp=int(iB.z+.5);float k=aK.x;vec3 p=aP,n=aN;float fd=iB.y,ph=iB.x;
+  if(k>3.5){float sd=sign(aK.y+.0001),u=abs(aK.y);
+    vec3 pv=vec3(sd*.05,.03,0.);float a1=sd*(.15+.95*sin(ph))*(1.-fd),a2=sd*.45*sin(ph-.7)*(1.-fd)*u;
+    vec3 q=pv+rz(p-pv,a1+a2);vec3 m=rz(n,a1+a2);
+    vec3 fold=vec3(sd*(.072+.01*u),.02-u*.02,.05-u*.24-(p.z-.02)*.4);q=mix(q,fold,fd);m=normalize(mix(m,vec3(sd,.4,0.),fd));p=q;n=m;}
+  if(k>2.5&&k<3.5){p=rx(p+vec3(0.,0.,.13),sin(ph*.5)*.08*(1.-fd)+fd*.25)-vec3(0.,0.,.13);}
+  float pi=iB.w;p=rx(p,-pi);n=rx(n,-pi);p*=uSz[sp];p=ry(p,iA.w);n=ry(n,iA.w);vec3 w=iA.xyz+p;vW=w;vN=n;
+  vec3 c=uCol[sp*6+1];if(k>.5&&k<1.5)c=uCol[sp*6];if(k>1.5&&k<2.5)c=uCol[sp*6+5];if(k>2.5&&k<3.5)c=uCol[sp*6+4];if(k>3.5)c=mix(uCol[sp*6+2],uCol[sp*6+3],smoothstep(.3,.7,abs(aK.y)));
+  if(k<.5&&aN.y<-.3)c*=1.08;vC=c;gl_Position=uVP*vec4(w,1.);}`;
+    const FF=EXT+`precision highp float;varying vec3 vW,vN,vC;${COMMON}
+void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 c=pow(vC,vec3(2.2));float d=max(dot(n,uSun),0.),h=.5+.5*n.y;
+  vec3 lit=c*(vec3(1.25,1.18,1.05)*1.8*d+mix(vec3(.14,.13,.11),vec3(.34,.42,.55),h)*.95);gl_FragColor=vec4(haze(tonemap(lit),vW),1.);}`;
+    const P=prog(FV,FF);const ibuf=gl.createBuffer();let IA=new Float32Array(M.length*8);const uCol=gl.getUniformLocation(P.p,'uCol[0]'),uSz=gl.getUniformLocation(P.p,'uSz[0]');
+    let lastHero=[];
+    // full-detail state for one of the closest birds, in the form the scanned macaw renderer above takes
+    function heroState(b,T){const fly=b.st!=='ground';let s;
+      if(fly){const tilt=TILT-b.pitch*.5+(b.gl>.5?0:Math.sin(b.ph-.4)*.06);const Mx=mchain(M4t(b.p[0],b.p[1],b.p[2]),M4y(b.yaw),M4z(b.bank),M4x(tilt),M4t(-CEN[0],-CEN[1],-CEN[2]));
+        s={M:Mx,ph:b.ph,gl:b.gl,fd:b.fd,hf:0,lt:1,wl:0,pf:0,cs:0,hd:look(T,b,[0,-.4-(tilt-TILT)*1.1,-b.bank],1),tl:[b.gl>.5?.05:.16*Math.sin(b.ph-2.2),.12*Math.sin(T*.8+b.po),0],legs:null,twig:null};}
+      else{const pk=b.peck>0?Math.sin(Math.min(1,b.peck)*Math.PI):0;const bob=b.wv>0?Math.abs(Math.sin(b.gait*Math.PI*2))*.008:0;
+        const tilt=PTILT+pk*.45+(b.wv>0?.08:0);const Rm=mchain(M4y(b.yaw),M4x(tilt));const hipL=mulP3(Rm,XS([0,.372,.066],CEN));
+        const gy0=heightAt(b.p[0],b.p[2]);const P0=[b.p[0]-hipL[0],gy0+.078+bob-hipL[1],b.p[2]-hipL[2]];
+        const Mx=mchain(M4t(P0[0],P0[1],P0[2]),Rm,M4t(-CEN[0],-CEN[1],-CEN[2]));
+        const hd=pk>0?[0,.3+pk*.9,0]:look(T,b,[0,.3,0],2);
+        s={M:Mx,ph:0,gl:0,fd:1,hf:1,lt:0,wl:0,pf:b.wv>0?0:Math.max(0,Math.sin(T*.19+b.po*2.3))**80,cs:0,hd,tl:[.04*Math.sin(T*.7+b.po),.06*Math.sin(T*.5+b.po),0],legs:null,twig:null};
+        const fw=[Math.sin(b.yaw),0,Math.cos(b.yaw)],up=[0,1,0],side=[Math.cos(b.yaw),0,-Math.sin(b.yaw)];const HIPS=[[-.031,.372,.066],[.031,.372,.066]];const L=.075;
+        s.legs=[0,1].map(i=>{const hip=mulP3(Mx,HIPS[i]);const sx=i?1:-1;let ph=b.wv>0?((b.gait+i*.5)%1):0,off=0,lift=0;
+          if(b.wv>0){if(ph<.6)off=L/2-ph/.6*L;else{const q=(ph-.6)/.4;off=-L/2+q*L;lift=Math.sin(q*Math.PI)*.025;}}
+          const fx=hip[0]+fw[0]*(off+.01)+side[0]*sx*.006,fz=hip[2]+fw[2]*(off+.01)+side[2]*sx*.006;const F=[fx,heightAt(fx,fz)+.006+lift,fz];
+          return {hip,ank:XV(F,[0,.026,0]),F,fw,up,sideS:sx,g:lift>.003?{lift:true,curl:.45,gy:()=>-1e9}:{lift:false,curl:0,gy:(x,z)=>heightAt(x,z)}};});}
+      try{s.cs=PL.can(b.p[0],b.p[2])*(1-xcl((b.p[1]-gy(b.p[0],b.p[2])-14)/10,0,1));}catch(e){}
+      s.sp=b.sp;return s;}
+    function update(dt,T,eye){const pl=player();nNear=0;for(const f of F){stepF(f,dt,T);if(f.near&&f.st!=='fly')nNear++;}
+      let near=[];for(const b of M){const dx=b.p[0]-pl[0],dz=b.p[2]-pl[1],d2=dx*dx+dz*dz;b.d=Math.sqrt(d2);stepB(b,dt,T,b.d);b.hero=false;if(b.d<26)near.push(b);}
+      near.sort((a,b)=>a.d-b.d);near=near.slice(0,14);const out=[];
+      for(const b of near){b.hero=true;const s=heroState(b,T);s.d=Math.hypot(b.p[0]-eye[0],b.p[1]-eye[1],b.p[2]-eye[2]);out.push(s);
+        if(window.__rfSq&&Math.random()<dt*.04)window.__rfSq(b.p,'call',b.sp);}
+      return out;}
+    function drawFar(vp,eye,fw,T){const fl=Math.hypot(fw[0],fw[2])||1,fx=fw[0]/fl,fz=fw[2]/fl;let n=0;
+      for(const b of M){if(b.hero)continue;const dx=b.p[0]-eye[0],dz=b.p[2]-eye[2],d=Math.hypot(dx,dz);if(d>420)continue;if(d>12&&(dx*fx+dz*fz)/d<-.3)continue;
+        const o=n*8;IA[o]=b.p[0];IA[o+1]=b.p[1]+(b.st==='ground'?.11*SIZE[b.sp]:0);IA[o+2]=b.p[2];IA[o+3]=b.yaw;IA[o+4]=b.ph;IA[o+5]=b.fd;IA[o+6]=b.sp;IA[o+7]=b.st==='ground'?-.55+(b.peck>0?.5:0):b.pitch;n++;}
+      if(!n)return;gl.useProgram(P.p);gl.uniformMatrix4fv(P.u.uVP,false,vp);gl.uniform3fv(P.u.uSun,api.sun());gl.uniform3fv(P.u.uCam,eye);setWx(P);gl.uniform3fv(uCol,COL);gl.uniform1fv(uSz,SIZE);gl.disable(gl.CULL_FACE);
+      gl.bindBuffer(gl.ARRAY_BUFFER,vb);for(const [nm,sz,of] of [['aP',3,0],['aN',3,12],['aK',2,24]]){gl.enableVertexAttribArray(P.a[nm]);gl.vertexAttribPointer(P.a[nm],sz,gl.FLOAT,false,32,of);}
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);inst(P,ibuf,IA,n);instX.drawElementsInstancedANGLE(gl.TRIANGLES,NI,gl.UNSIGNED_SHORT,0,n);uninst(P);}
+    window.__flock=()=>{const c={fly:0,up:0,down:0,ground:0};for(const b of M)c[b.st]++;return {birds:M.length,flocks:F.length,...c,nearFlocks:nNear};};
+    window.__flockNear=()=>{const g=F.filter(f=>f.st==='ground');const pl=player();g.sort((a,b)=>Math.hypot(a.L[0]-pl[0],a.L[1]-pl[1])-Math.hypot(b.L[0]-pl[0],b.L[1]-pl[1]));return g[0]&&{L:g[0].L,n:g[0].m.length};};
+    window.__flockDbg=()=>({F,M});
+    window.__flockLandNear=()=>{const f=F.find(f=>f.st==='fly');const g=spot(true);if(f&&g){land(f,g,true);f.near=1;}return g;};
+    return {update,drawFar,M};})();
   let simT=0;window.__mcSim=(sec)=>{const log={land:0,take:0,perchArrive:0};for(let i=0;i<sec/.05;i++){simT+=.05;for(const b of B){const s0=b.st;step(b,.05,simT);if(s0!==b.st){if(b.st==='land')log.land++;if(b.st==='take')log.take++;if(b.st==='perch')log.perchArrive++;}}}return JSON.stringify(log)+' '+B.map(b=>b.st).join(',');};
   window.__macaws=()=>B.map(b=>({st:b.st,p:b.p.map(v=>+v.toFixed(1)),fd:+b.fd.toFixed(2)}));
   // birds the story sets down by hand: on a perch it moves itself (a shoulder) or a fixed one (inside the trap, on the log at the crater)

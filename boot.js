@@ -4,7 +4,7 @@
 var ua=navigator.userAgent||'';
 var MOB=/iPhone|iPad|iPod|Android|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||matchMedia('(pointer:coarse)').matches;
 window.__MOB=MOB;window.__TEX=MOB?'tex/m/':'tex/';
-window.__resetIntro=1; // the opening scene plays on every launch (progress is kept)
+window.__resetIntro=0; // the opening scene plays only the first time the game is played on this device
 
 // ---- sound: every AudioContext the game makes goes through one master gain we control ----
 var AC0=window.AudioContext||window.webkitAudioContext,CTX=window.__ACX=[],unlocked=false,FADE=2.2;
