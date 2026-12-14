@@ -49,7 +49,7 @@
 <button class="btn glass" id="mode" type="button">كاميرا حرة</button>
 <button class="btn glass" id="jump" type="button">قفز</button>
 <div id="joy"><div id="knob"></div></div>
-<script src="rainforest.js?v=25"></script>
+<script src="rainforest.js?v=26"></script>
 <script src="hud.js?v=25"></script>
 
 <script>
@@ -465,6 +465,7 @@ const DAY={NIGHT:180,DAWN:90,DAY:1020,DUSK:90};DAY.LEN=DAY.NIGHT+DAY.DAWN+DAY.DA
 // the sun: rises from behind the mountain at dawn, arcs over the island for twenty minutes and sets into the ocean;
 // at night it carries on round under the sea. light, glow and colour follow its height above the horizon.
 const SUNR=(()=>{const l=Math.hypot(MTN[0],MTN[1]);return [MTN[0]/l,0,MTN[1]/l];})(),SUNM=(()=>{const e=[-SUNR[2],0,SUNR[0]],v=[e[0]*.53,.85,e[2]*.53],l=Math.hypot(...v);return v.map(x=>x/l);})();
+window.__skipDay=s=>{if(dayT0!==null)dayT0-=s;};
 function dayUpdate(t){if(dayT0===null)dayT0=t-(DAY.NIGHT+DAY.DAWN+75);                       // every game starts in the morning, the sun just up
   const c=(t-dayT0)%DAY.LEN,DL=DAY.DAWN+DAY.DAY+DAY.DUSK;let th;
   if(c<DAY.NIGHT)th=Math.PI+.12+(c/DAY.NIGHT)*(Math.PI-.24);else th=-.12+((c-DAY.NIGHT)/DL)*(Math.PI+.24);
