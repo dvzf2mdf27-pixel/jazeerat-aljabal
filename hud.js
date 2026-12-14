@@ -37,14 +37,16 @@ var css=`
 #gear svg{width:24px;height:24px}
 #gearM{position:fixed;top:60px;right:calc(22px + min(150px,30vh));z-index:22;display:none;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(20,24,28,.85);border:1px solid #ffffff33;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #gearM button{border:0;border-radius:10px;padding:10px 16px;font:600 14px system-ui,-apple-system,sans-serif;background:rgba(255,255,255,.12);color:#fff;text-align:right;cursor:pointer;min-width:150px}
-#joy{left:max(110px,14vw)!important;top:calc(100% - max(105px,16vh))!important;display:none;border:3px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.10) url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"><g fill="rgba(255,255,255,.8)"><path d="M75 10 l9 12 h-18z"/><path d="M75 140 l9 -12 h-18z"/><path d="M10 75 l12 9 v-18z"/><path d="M140 75 l-12 9 v-18z"/></g><circle cx="75" cy="75" r="55" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>')}") center/100% no-repeat!important;box-shadow:0 4px 18px #0006}
-#knob{background:radial-gradient(circle at 40% 35%,#fff,#d8dde2 60%,#aab2ba)!important;box-shadow:0 3px 10px #0008}
+#joy{width:110px!important;height:110px!important;margin:-55px 0 0 -55px!important;left:max(86px,12vw)!important;top:calc(100% - max(82px,14vh))!important;display:none;border:3px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.10) url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"><g fill="rgba(255,255,255,.8)"><path d="M75 10 l9 12 h-18z"/><path d="M75 140 l9 -12 h-18z"/><path d="M10 75 l12 9 v-18z"/><path d="M140 75 l-12 9 v-18z"/></g><circle cx="75" cy="75" r="55" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>')}") center/100% no-repeat!important;box-shadow:0 4px 18px #0006}
+#knob{width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important;background:radial-gradient(circle at 40% 35%,#fff,#d8dde2 60%,#aab2ba)!important;box-shadow:0 3px 10px #0008}
 #gAtk{right:24px!important;bottom:max(84px,15vh)!important;width:86px!important;height:86px!important;border:3px solid rgba(140,225,255,.85)!important;background:radial-gradient(circle,rgba(30,40,48,.6),rgba(10,16,22,.75))!important;
   box-shadow:0 0 0 4px rgba(90,200,255,.25),0 0 22px rgba(90,200,255,.55),0 6px 16px #0008!important}
 #runBtn{position:fixed;right:118px;bottom:18px;width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.6);background:radial-gradient(circle,rgba(30,40,48,.55),rgba(10,16,22,.7));z-index:8;display:none;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 16px #0008;transition:opacity 1.2s}
 #runBtn svg{width:36px;height:36px}#runBtn.on{border-color:#8fe0ff;box-shadow:0 0 0 4px rgba(90,200,255,.3),0 0 18px rgba(90,200,255,.6)}
 html body #jump{right:122px!important;bottom:calc(max(84px,15vh) + 8px)!important;min-width:58px!important;min-height:58px!important;width:58px;height:58px;padding:0!important;border-radius:50%!important;border:3px solid rgba(255,255,255,.6)!important;background:radial-gradient(circle,rgba(30,40,48,.55),rgba(10,16,22,.7))!important;color:#fff!important;font:700 13px system-ui!important}
 #gAct{right:196px!important;bottom:22px!important}
+#hint1{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;padding:5px 14px;border-radius:14px;background:rgba(20,16,10,.62);border:1px solid #d9ae6a88;color:#f6e3b4;font:700 13px system-ui,-apple-system,sans-serif;white-space:nowrap;pointer-events:none;display:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.gIntro #hint1{display:none!important}
 #hurt{position:fixed;inset:0;pointer-events:none;z-index:25;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(190,0,0,.65))}
 #dead{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(40,0,0,.0);transition:background 1.2s;color:#fff;font:800 28px system-ui,-apple-system,sans-serif;text-shadow:0 2px 10px #000}
 #dead small{font:600 15px system-ui;opacity:.85}
@@ -63,14 +65,19 @@ var run=el('<button id="runBtn" type="button" aria-label="جري">'+ICO.run+'</b
 var gear=el('<button id="gear" type="button" aria-label="الإعدادات">'+ICO.gear+'</button>');
 var gm=el('<div id="gearM"><button type="button" id="gmCam"></button><button type="button" id="gmSnd"></button></div>');
 var mb=el('<button id="misBtn" type="button" aria-label="المهمة">'+ICO.scroll+'</button>');
-var mn=el('<div id="mapN">ش</div>');var hurt=el('<div id="hurt"></div>');var dead=el('<div id="dead"><span>سقطت سقطة قاتلة</span><small>تعود عند الكوخ…</small></div>');
-function mount(){[top,run,gear,gm,mb,mn,hurt,dead].forEach(function(n){document.body.appendChild(n);});}
+var mn=el('<div id="mapN">ش</div>');var hint1=el('<div id="hint1">ابحث عن الموارد قرب الكوخ</div>');var hurt=el('<div id="hurt"></div>');var dead=el('<div id="dead"><span>سقطت سقطة قاتلة</span><small>تعود عند الكوخ…</small></div>');
+function mount(){[top,run,gear,gm,mb,mn,hint1,hurt,dead].forEach(function(n){document.body.appendChild(n);});}
 if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 
 // ---- health and stamina ----
 var HP=100,STA=100,lastHit=-99,tired=false,isDead=false,now=function(){return performance.now()/1000;};
 function bars(){var h=document.getElementById('hpF'),s=document.getElementById('stF');if(!h)return;h.style.width=Math.max(0,HP)+'%';h.classList.toggle('low',HP<30);s.style.width=Math.max(0,STA)+'%';s.style.opacity=tired?.5:1;}
-window.__RUNOK=function(r,dt){if(isDead)return false;if(r&&!tired){STA-=14*dt;if(STA<=0){STA=0;tired=true;}}else{STA=Math.min(100,STA+(r?0:20)*dt);if(tired&&STA>30)tired=false;}return r&&!tired;};
+// stamina: a full bar lasts 60 s of running; when it runs out the pace eases down to a walk over ~4 s;
+// whenever he is not running it refills from empty in 10 s, walking included
+var RF=0,want=false;
+window.__RUNOK=function(r,dt){want=r&&!isDead;if(want&&!tired){STA-=100/60*dt;if(STA<=0){STA=0;tired=true;}}else{STA=Math.min(100,STA+10*dt);if(tired&&STA>=35)tired=false;}
+  var tg=want&&!tired?1:0;if(tg>RF)RF=Math.min(1,RF+dt*2.5);else if(tg<RF)RF=Math.max(0,RF-dt*(want?.25:3));return RF>.5;};
+window.__RUNSP=function(walk,runSp){return walk+(runSp-walk)*RF;};
 window.__LAND=function(v){if(isDead||v<9.5)return;var dmg=Math.round((v-9.5)*12);hit(dmg);};
 function hit(d){HP-=d;lastHit=now();hurt.style.transition='none';hurt.style.opacity=Math.min(1,.4+d/50);requestAnimationFrame(function(){hurt.style.transition='opacity 1.4s';hurt.style.opacity=0;});
   try{if(navigator.vibrate)navigator.vibrate(Math.min(400,60+d*4));}catch(e){}if(HP<=0){HP=0;die();}bars();}
@@ -98,6 +105,7 @@ function loop(){var t=now(),dt=Math.min(1,t-lastF);lastF=t;var g=window.__g,stat
   var m=document.getElementById('gMis');if(m){var b=m.querySelector('b'),tt=b?b.textContent:'';if(tt&&tt!==lastTitle){if(lastTitle)showUntil=playT+15;lastTitle=tt;}m.classList.toggle('hid',playT>showUntil);}
   var fp=mode()==='fp',joy=document.getElementById('joy');if(joy&&touch&&state==='play')joy.style.display=fp?'block':'none';
   run.style.display=(touch&&fp&&state==='play')?'flex':'none';
+  try{var inv=g&&g.mis&&g.mis();hint1.style.display=(state==='play'&&inv&&(inv.mis||1)===1)?'block':'none';}catch(e){}
   bars();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
