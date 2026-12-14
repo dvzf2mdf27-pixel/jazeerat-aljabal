@@ -1929,7 +1929,7 @@ setUI();let lastT=0;
 function stepWalk(dt){if(window.__FREEZE&&window.__FREEZE())return;let ix=0,iz=0;
   if(keys.has('KeyW')||keys.has('ArrowUp'))iz-=1;if(keys.has('KeyS')||keys.has('ArrowDown'))iz+=1;if(keys.has('KeyA')||keys.has('ArrowLeft'))ix-=1;if(keys.has('KeyD')||keys.has('ArrowRight'))ix+=1;
   const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l;}if(joy){ix=joy.vx;iz=joy.vy;}if(keys.has('Space'))doJump();
-  let run=keys.has('ShiftLeft')||keys.has('ShiftRight')||!!window.__RUNON||(joy&&Math.hypot(joy.vx,joy.vy)>.95);if(window.__RUNOK)run=window.__RUNOK(run&&Math.hypot(ix,iz)>.15,dt);if(window.__SWIM&&window.__SWIM(ix,iz,run,dt))return;const mag=Math.min(Math.hypot(ix,iz),1);let sp=run?RUN:WALK*Math.min(mag*1.4,1);if(window.__RUNSP)sp=window.__RUNSP(WALK*Math.min(mag*1.4,1),RUN);
+  const mv0=Math.hypot(ix,iz)>.15;stepWalk.idle=mv0?0:(stepWalk.idle||0)+dt;if(window.__RUNON&&stepWalk.idle>1.5&&window.__RUNOFF)window.__RUNOFF();let run=keys.has('ShiftLeft')||keys.has('ShiftRight')||!!window.__RUNON;if(window.__RUNOK)run=window.__RUNOK(run&&Math.hypot(ix,iz)>.15,dt);if(window.__SWIM&&window.__SWIM(ix,iz,run,dt))return;const mag=Math.min(Math.hypot(ix,iz),1);let sp=run?RUN:WALK*Math.min(mag*1.4,1);if(window.__RUNSP)sp=window.__RUNSP(WALK*Math.min(mag*1.4,1),RUN);
   const y=fp.yaw*Math.PI/180,fx=-Math.sin(y),fz=-Math.cos(y),rx=Math.cos(y),rz=-Math.sin(y);
   const mx=(rx*ix-fx*iz)*sp*dt,mz=(rz*ix-fz*iz)*sp*dt;
   const feet0=fp.y-EYE;const tryMove=(nx,nz)=>{nx=Math.min(Math.max(nx,-HALF+.5),HALF-.5);nz=Math.min(Math.max(nz,-HALF+.5),HALF-.5);const h0=walkH(fp.x,fp.z,feet0),h1=walkH(nx,nz,feet0),d=Math.hypot(nx-fp.x,nz-fp.z);

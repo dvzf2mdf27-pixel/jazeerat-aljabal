@@ -2307,8 +2307,7 @@ void main(){vec3 n=normalize(vN),V=normalize(uCam-vW);vec3 c=vC;float spk=.08,sh
     b.p=perchPos(q,b.yaw,0);B.push(b);return b;},remove:b=>{const i=B.indexOf(b);if(i>=0)B.splice(i,1);}};
   return {draw,birds:B};})();
 
-try{const cr=document.createElement('div');cr.style.cssText='position:fixed;left:0;right:0;bottom:2px;text-align:center;font:9px system-ui,sans-serif;color:#fff;opacity:.65;text-shadow:0 1px 2px #000;pointer-events:none;z-index:5;direction:ltr';
-  cr.textContent='Trees: "Low-Poly And Realistic Trees For Tropical Areas" by Chenuka Wijesundara · Macaw: "Scarlet Macaw in Flight" by Pigcraft · Sketchfab, CC-BY-4.0, modified';document.body.appendChild(cr);}catch(e){}
+// credits for the Sketchfab assets are shown on the loading screen (boot.js)
 // ---------- the sound of the jungle: made live in Web Audio (no recordings): leaves in the wind, insects, frogs at night,
 // a dozen kinds of birdsong, and the real macaws' squawks placed where the birds are ----------
 const AUD=(()=>{let ac=null,out=null,bed=null,started=false;const VO={},VI={bird:0,night:0,sq:0};const listener={p:[0,0,0],f:[0,0,1]};

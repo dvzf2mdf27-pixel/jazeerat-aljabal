@@ -75,7 +75,7 @@ function bars(){var h=document.getElementById('hpF'),s=document.getElementById('
 // stamina: a full bar lasts 60 s of running; when it runs out the pace eases down to a walk over ~4 s;
 // whenever he is not running it refills from empty in 10 s, walking included
 var RF=0,want=false;
-window.__RUNOK=function(r,dt){want=r&&!isDead;if(want&&!tired){STA-=100/60*dt;if(STA<=0){STA=0;tired=true;}}else{STA=Math.min(100,STA+10*dt);if(tired&&STA>=35)tired=false;}
+window.__RUNOK=function(r,dt){want=r&&!isDead;if(want&&!tired){STA-=100/60*dt;if(STA<=0){STA=0;tired=true;window.__RUNOFF&&window.__RUNOFF();}}else{STA=Math.min(100,STA+10*dt);if(tired&&STA>=35)tired=false;}
   var tg=want&&!tired?1:0;if(tg>RF)RF=Math.min(1,RF+dt*2.5);else if(tg<RF)RF=Math.max(0,RF-dt*(want?.25:3));return RF>.5;};
 window.__RUNSP=function(walk,runSp){return walk+(runSp-walk)*RF;};
 window.__LAND=function(v){if(isDead||v<9.5)return;var dmg=Math.round((v-9.5)*12);hit(dmg);};
@@ -87,7 +87,10 @@ function die(){isDead=true;dead.style.display='flex';requestAnimationFrame(funct
     HP=100;STA=100;tired=false;bars();dead.style.background='rgba(40,0,0,0)';setTimeout(function(){dead.style.display='none';isDead=false;},1200);},3200);}
 
 // ---- buttons ----
-run.addEventListener('pointerdown',function(e){e.stopPropagation();window.__RUNON=!window.__RUNON;run.classList.toggle('on',!!window.__RUNON);});
+// run is a toggle on the button only; it switches itself off when he stops moving or runs out of stamina
+window.__RUNOFF=function(){window.__RUNON=false;run.classList.remove('on');};
+run.addEventListener('pointerdown',function(e){e.stopPropagation();e.preventDefault();window.__RUNON=!window.__RUNON;run.classList.toggle('on',!!window.__RUNON);});
+run.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();});
 var mode=function(){var b=document.getElementById('mode');return b&&b.textContent==='كاميرا حرة'?'fp':'orbit';};
 function gearTxt(){document.getElementById('gmCam').textContent=mode()==='fp'?'كاميرا حرة (منظر الجزيرة)':'العودة للمشي';document.getElementById('gmSnd').textContent=window.__MUTED?'تشغيل الصوت':'كتم الصوت';}
 gear.addEventListener('click',function(){var o=gm.style.display==='flex';if(!o)gearTxt();gm.style.display=o?'none':'flex';});
