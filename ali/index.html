@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المدرب علي</title>
+<meta name="claude:search" content="Arabic home workout app for women: a four-week beginner plan of 16 sessions with drawn, moving exercises and a timer. A person enters weight, height, age and sex, picks a drawn body shape and a goal shape, logs daily steps and earns points, badges and a final gift. Pink, feminine look, right to left. Also a fitness tracker, step log or workout coach. تطبيق تمارين رشاقة نسائية.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المدرب علي">
+<meta name="theme-color" content="#d12d72">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff3f7;--card:#ffffff;--ink:#4a1433;--soft:#8a4a6b;--line:#f7cfdf;--pink:#d12d72;--pinkText:#c01f63;--blush:#ffd9e6;--gold:#ffc56b;--wine:#5b1a3f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a0f1e;--card:#3b1a2c;--ink:#ffe6f0;--soft:#dba3bf;--line:#5c2d46;--pinkText:#ff8fb8;--blush:#54243d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a0f1e;--card:#3b1a2c;--ink:#ffe6f0;--soft:#dba3bf;--line:#5c2d46;--pinkText:#ff8fb8;--blush:#54243d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Geeza Pro",Tahoma,sans-serif;overflow-x:hidden}
+h1,h2,h3,.num,.btn{font-family:"Baloo Bhaijaan 2",Tajawal,"Geeza Pro",Tahoma,sans-serif;line-height:1.2;margin:0}
+h1{font-size:34px;font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:18px;font-weight:700}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:27px;background:var(--pink);color:#fff;font-size:20px;font-weight:700;padding:8px 22px}
+.btn.w{background:#fff;color:#b81d5e}.btn.g{background:var(--blush);color:var(--ink)}.btn:disabled{opacity:.45}
+.wrap{max-width:560px;margin:0 auto;padding-inline:18px}.soft{color:var(--soft)}.small{font-size:15px}.stack>*+*{margin-top:14px}
+[hidden]{display:none!important}svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%;padding-bottom:96px}#app.full{padding-bottom:0}
+.hero{background:var(--pink);color:#fff;border-radius:0 0 34px 34px;overflow:hidden;position:relative}
+.hero .fig{height:250px;margin-inline:auto}
+.card{background:var(--card);border-radius:24px;padding:18px}
+.row{display:flex;align-items:center;gap:12px}.row>.grow{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;border-radius:22px;border:2px solid var(--line);background:none;padding:4px 16px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.field{display:flex;align-items:center;background:var(--card);border-radius:20px;padding:8px 18px;gap:10px}
+.field label{flex:1;font-weight:700}.field input{width:92px;height:48px;border:0;border-radius:14px;background:var(--blush);text-align:center;font-size:22px;font-weight:700}
+.field span{width:34px;color:var(--soft)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shape{border:3px solid transparent;background:var(--card);border-radius:22px;padding:8px 2px 10px;font-weight:700;font-size:15px;position:relative}
+.shape svg{height:150px;margin:auto}.shape[aria-pressed=true]{border-color:var(--pink);background:var(--blush)}
+.shape i{position:absolute;top:-10px;inset-inline:0;margin:auto;width:max-content;background:var(--pink);color:#fff;font-style:normal;font-size:13px;border-radius:12px;padding:1px 10px}
+.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goals .shape{padding-inline:10px}.goals small{display:block;font-weight:400;font-size:14px;color:var(--soft);line-height:1.4}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:560px;margin:auto}nav button{flex:1;border:0;background:none;min-height:64px;font-size:13px;font-weight:700;color:var(--soft);padding:6px 0}
+nav svg{width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav button[aria-current=page]{color:var(--pinkText)}
+.week{display:grid;gap:8px}.day{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 14px;border:0;width:100%;text-align:start;min-height:62px}
+.day.rest{background:none;min-height:40px;padding-block:2px;color:var(--soft)}.day b{display:block;line-height:1.35}
+.dot{width:38px;height:38px;border-radius:50%;background:var(--blush);display:grid;place-items:center;flex:none;font-weight:700}.done .dot{background:var(--pink);color:#fff}.next{outline:3px solid var(--pink)}.rest .dot{width:10px;height:10px;margin-inline:14px}
+.bars{display:flex;gap:8px;height:140px;align-items:flex-end}.bars div{flex:1;text-align:center;font-size:13px;height:100%;display:flex;flex-direction:column;justify-content:flex-end}.bars i{display:block;background:var(--pink);border-radius:8px 8px 3px 3px;min-height:3px}
+.prog{height:14px;border-radius:7px;background:var(--blush);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);border-radius:7px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;text-align:center;font-size:14px;line-height:1.35}.badges svg{width:72px;margin:0 auto 6px}.off{opacity:.42}
+.ex{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:8px 14px}.ex svg{width:96px;flex:none}
+#play{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow-y:auto}
+#play .stage{background:var(--blush);flex:1 0 230px;display:grid;place-items:center;border-radius:0 0 34px 34px;padding:4px 10px}#play .stage svg{width:100%;max-width:440px;max-height:46vh}
+#play .bar{height:6px;background:var(--line)}#play .bar i{display:block;height:100%;background:var(--pink)}
+.time{font-size:68px;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:12px;align-items:center;justify-content:center}.ctl button{width:58px;height:58px;border-radius:50%;border:0;background:var(--blush);display:grid;place-items:center}.ctl .main{width:78px;height:78px;background:var(--pink);color:#fff}.ctl svg{width:28px;fill:currentColor}
+#toast{position:fixed;bottom:86px;inset-inline:18px;margin:auto;max-width:420px;background:var(--wine);color:#fff;border-radius:18px;padding:12px 18px;text-align:center;z-index:20}
+textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:18px;background:none;padding:12px;font-size:16px}
+.big{font-size:44px;font-weight:800;line-height:1}
+.link{background:none;border:0;min-height:44px;color:var(--pinkText);font-weight:700;text-decoration:underline;padding:0}
+</style>
+<main id="app" class="full">
+<section class="hero" style="min-height:100vh;border-radius:0;text-align:center;padding:9vh 20px 30px"><h1 style="font-size:58px">المدرب علي</h1><p>تمارين رشاقة منزلية في 4 أسابيع</p></section>
+</main>
+<nav id="nav" hidden><div></div></nav>
+<div id="play" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* ---------- أدوات ---------- */
+const $=s=>document.querySelector(s),app=$('#app'),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const dname=k=>{const d=parse(k);return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]};
+const num=v=>parseFloat(String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[٫,،]/g,'.'));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)};
+
+/* ---------- رسم الجسم (من الأمام) ---------- */
+function body({k=2,dist='even',g='f',arm='down',h=150}={}){
+  const m=g==='m',hp=dist==='hip'?4:dist==='mid'?-2:0,ws=dist==='mid'?5:dist==='hip'?-1:0;
+  const sh=24+k*1.5+(m?6:0),bu=19+k*2.7+(m?3:0),wa=14+k*4.1+ws+(m?3:0),hi=21+k*3.4+hp-(m?4:0),cx=10+k*1.7,kh=6.6+k*1.1,cf=7+k*1.05,ax=9+k*1.3,ah=3.9+k*.4,aw=8.5+k*1.7,fw=11.5+k*.8,nk=5+k*.6;
+  const top=m?'#4f8fb5':'#f0669b',leg=m?'#28455c':'#6b1f4b',skin='#f3c3a4',hair='#4a2418';
+  const L=s=>`<path d="M0 134 L${s*hi} 134 C${s*(hi+2)} 158 ${s*(cx+kh+2)} 176 ${s*(cx+kh)} 194 C${s*(cx+cf+1.5)} 210 ${s*(ax+ah+1)} 226 ${s*(ax+ah)} 240 L${s*(ax-ah)} 240 C${s*(ax-ah-1)} 222 ${s*(cx-cf+1)} 210 ${s*(cx-kh)} 194 C${s*(cx-kh-.5)} 178 ${s*1.5} 166 0 152Z" fill="${leg}"/><path d="M${s*(ax-ah-1)} 239 h${s*(2*ah+2)} q${s*5} 9 ${s*2} 11 h${s*-(2*ah+4)}z" fill="#fff" stroke="#e9b2c8" stroke-width=".8"/>`;
+  const A=(s,p)=>{const x=sh-aw*.45,o={down:[Math.max(sh,bu)+aw*.6+2,98,hi+aw*.5+3,136],hip:[sh+24,92,wa+4,116],flex:[sh+22,64,sh+15,34],up:[sh+13,30,sh+4,2]}[p];
+    const d=p==='down'?`M${s*x} 60Q${s*o[0]} ${o[1]} ${s*o[2]} ${o[3]}`:`M${s*x} 60L${s*o[0]} ${o[1]}L${s*o[2]} ${o[3]}`;
+    return `<circle cx="${s*o[2]}" cy="${o[3]+(p==='down'?5:p==='hip'?0:-5)}" r="5" fill="${skin}"/><path d="${d}" fill="none" stroke="${top}" stroke-width="${aw}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#5b1a3f" stroke-opacity=".13" stroke-width="${aw}" stroke-linecap="round" stroke-linejoin="round"/>`};
+  const T=`M${-nk-2} 47C${-sh+4} 50 ${-sh} 52 ${-sh} 62C${-sh+1} 72 ${-bu} 74 ${-bu} 84C${-bu+1} 96 ${-wa} 98 ${-wa} 108C${-wa} 120 ${-hi} 124 ${-hi} 140Q0 148 ${hi} 140C${hi} 124 ${wa} 120 ${wa} 108C${wa} 98 ${bu-1} 96 ${bu} 84C${bu} 74 ${sh-1} 72 ${sh} 62C${sh} 52 ${sh-4} 50 ${nk+2} 47Z`;
+  const [a1,a2]=Array.isArray(arm)?arm:[arm,arm],id='b'+Math.random().toString(36).slice(2,7);
+  return `<svg viewBox="-62 -10 124 268" height="${h}" aria-hidden="true"><ellipse cy="250" rx="34" ry="5" fill="#5b1a3f" opacity=".14"/>${m?'':`<circle cy="6" r="8" fill="${hair}"/>`}<path d="M${-fw-1.5} 28a${fw+1.5} 16 0 0 1 ${2*fw+3} 0v4h${-2*fw-3}z" fill="${hair}"/>${A(-1,a1)}${A(1,a2)}${L(-1)}${L(1)}<rect x="${-nk}" y="36" width="${2*nk}" height="15" fill="#e5ab8b"/><path d="${T}" fill="${top}"/><clipPath id="${id}"><path d="${T}"/></clipPath><rect x="${wa*.35}" y="40" width="70" height="110" fill="#5b1a3f" opacity=".12" clip-path="url(#${id})"/><path d="M${-nk-2} 47Q0 56 ${nk+2} 47" fill="${skin}"/><ellipse cy="28" rx="${fw}" ry="14" fill="${skin}"/><path d="M${-fw} 26Q${-fw+1} 13 0 13Q${fw-1} 13 ${fw} 26Q${fw*.4} 22 ${-fw*.2} 17Q${-fw*.5} 23 ${-fw} 26Z" fill="${hair}"/><g fill="#4a2418"><circle cx="-4.6" cy="29" r="1.3"/><circle cx="4.6" cy="29" r="1.3"/></g><path d="M-3.4 34.5Q0 37.5 3.4 34.5" fill="none" stroke="#b84d5e" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+}
+const SHAPES=['نحيلة','رشيقة','متوازنة','ممتلئة قليلًا','ممتلئة','ممتلئة أكثر'];
+const DISTS=[['even','متناسق'],['hip','الوركان أعرض'],['mid','الوسط أعرض']];
+const bmi=p=>p.w/((p.h/100)**2),guess=p=>{const b=bmi(p);return b<18.5?0:b<21.8?1:b<25?2:b<29?3:b<34?4:5};
+const GOALS={lean:['رشاقة','حركة أخف ونفَس أطول','hip'],tone:['شد وتناسق','بطن وساقان أقوى وقوام مشدود',['hip','down']],strong:['قوة','ذراعان وظهر أقوى','flex'],fit:['صحة ونشاط','الشكل نفسه بطاقة أعلى',['up','hip']]};
+const goalK=(g,s)=>g==='fit'?Math.max(1,s):Math.max(1,Math.min(s,s>3?s-1:g==='lean'?1:2));
+
+/* ---------- رسم التمارين (هيكل متحرك) ---------- */
+const S={P:[0,87.6],t:90,h1:[6,83],h2:[-4,83],f1:[0,4],f2:[0,4]},Q={P:[-30,46],t:10,h1:[17,3],h2:[17,3],f1:[-70,4],f2:[-70,4],a1:-70,a2:-70};
+const L0={P:[0,9],t:180,h1:[3,5],h2:[3,5],f1:[36,4],f2:[36,4]},F={P:[0,87.7],t:90,h1:[24,84],h2:[-24,84],f1:[10,4],f2:[-10,4]};
+const EX={
+march:{n:'مشي في المكان',m:'إحماء',r:'خطوات منتظمة',c:'رفع الركبتين بالتبادل مع تحريك الذراعين وظهر مستقيم.',e:'رفع القدمين رفعًا بسيطًا عن الأرض.',s:.55,A:{...S,f1:[14,40],h1:[-24,96],h2:[34,108]},B:{...S,f2:[14,40],h1:[34,108],h2:[-24,96]}},
+circles:{n:'رفع الذراعين جانبًا',m:'إحماء الكتفين',r:'حركة بطيئة',c:'فتح الذراعين جانبًا ورفعهما قليلًا ثم خفضهما دون رفع الكتفين.',e:'ثني المرفقين أثناء الحركة.',s:.8,front:1,A:{...F,h1:[66,150],h2:[-66,150]},B:{...F,h1:[64,112],h2:[-64,112]}},
+squat:{n:'سكوات',m:'الفخذان والأرداف',r:'8–12 تكرارًا',c:'دفع الورك للخلف كالجلوس على كرسي، والكعبان ثابتان على الأرض.',e:'الجلوس على كرسي فعلي ثم الوقوف.',s:1.4,A:{...S,h1:[40,104],h2:[38,104]},B:{P:[-26,48],t:62,h1:[46,96],h2:[44,96],f1:[0,4],f2:[0,4]}},
+bridge:{n:'رفع الحوض',m:'الأرداف وأسفل الظهر',r:'10–12 تكرارًا',c:'الاستلقاء مع ثني الركبتين، ثم رفع الحوض وشد الأرداف ثانية في الأعلى.',e:'رفع الحوض نصف المسافة فقط.',s:1.3,A:L0,B:{...L0,P:[-5.6,31.5],t:208,o:-28}},
+lunge:{n:'طعن خلفي',m:'الفخذان والتوازن',r:'6–8 لكل ساق',c:'خطوة للخلف مع النزول عموديًا، والركبة الأمامية فوق القدم. تبديل الساق كل مرة.',e:'الاستناد إلى كرسي ونزول أقل.',s:1.4,A:{...S,h1:[12,88],h2:[10,88]},B:{P:[-12,52],t:90,h1:[2,56],h2:[0,56],f1:[16,4],f2:[-64,10],a2:-50}},
+calf:{n:'رفع الكعبين',m:'الساقان',r:'12–15 تكرارًا',c:'الوقوف قرب الجدار، والصعود على أطراف القدمين ثم النزول ببطء.',e:'إسناد اليدين كاملتين إلى الجدار.',s:1,wall:46,A:{...S,h1:[43,118],h2:[43,122]},B:{...S,P:[3,96],h1:[43,122],h2:[43,126],f1:[2,14],f2:[2,14],a1:-50,a2:-50}},
+sideleg:{n:'رفع الساق جانبًا',m:'جانب الورك',r:'10 لكل ساق',c:'رفع الساق جانبًا مع بقاء الجذع مستقيمًا. تبديل الساق في منتصف الوقت.',e:'الاستناد إلى جدار.',s:1.1,front:1,A:{...F,h1:[17,88],h2:[-17,88]},B:{...F,h1:[17,88],h2:[-17,88],f1:[58,24]}},
+kick:{n:'رفع الساق للخلف',m:'الأرداف',r:'10 لكل ساق',c:'الارتكاز على اليدين والركبتين، ودفع القدم نحو السقف دون تقويس الظهر.',e:'الارتكاز على المرفقين.',s:1.1,A:Q,B:{...Q,f1:[-62,90],a1:170}},
+wallsit:{n:'الجلوس على الجدار',m:'الفخذان',r:'ثبات',c:'إسناد الظهر إلى الجدار والركبتان بزاوية قائمة، مع تنفس منتظم.',e:'النزول ربع المسافة فقط.',s:2,wall:-36,A:{P:[-23,46],t:90,h1:[8,52],h2:[6,52],f1:[19,4],f2:[19,4]},B:{P:[-23,44.5],t:90,h1:[8,51],h2:[6,51],f1:[19,4],f2:[19,4]}},
+deadbug:{n:'الخنفساء',m:'البطن العميق',r:'6–8 لكل جهة',c:'مد الذراع والساق المتعاكستين ببطء مع بقاء أسفل الظهر ملاصقًا للأرض.',e:'تحريك الساقين فقط.',s:1.5,A:{...L0,h1:[-48,60],h2:[-44,60],f1:[41,51],f2:[41,51],a1:60,a2:60},B:{...L0,h1:[-98,18],h2:[-44,60],f1:[41,51],f2:[80,16],a1:60,a2:60}},
+birddog:{n:'مد الذراع والساق',m:'الظهر والتوازن',r:'6–8 لكل جهة',c:'مد الذراع مع الساق المعاكسة على خط واحد والثبات ثانية، ثم التبديل.',e:'مد الساق وحدها.',s:1.5,A:Q,B:{...Q,h2:[68,64],f1:[-112,52],a1:-90}},
+plank:{n:'بلانك على الركبتين',m:'البطن كاملًا',r:'ثبات',c:'الارتكاز على الساعدين والركبتين والجسم خط مستقيم، دون حبس النفس.',e:'الثبات 10 ثوانٍ ثم راحة قصيرة.',s:2,A:{P:[-6,20],t:12,h1:[66,4],h2:[66,4],f1:[-78,20],f2:[-78,20],a1:150,a2:150},B:{P:[-6,21.5],t:11,h1:[66,4],h2:[66,4],f1:[-78,20],f2:[-78,20],a1:150,a2:150}},
+crunch:{n:'رفع الكتفين',m:'البطن العلوي',r:'8–12 تكرارًا',c:'رفع الكتفين عن الأرض مع الزفير، واليدان خلف الرأس دون شد الرقبة.',e:'مد اليدين نحو الركبتين.',s:1.2,A:{...L0,h1:[-70,12],h2:[-68,12]},B:{...L0,t:150,h1:[-60,44],h2:[-58,44]}},
+superman:{n:'رفع الصدر والساقين',m:'أسفل الظهر',r:'8–10 تكرارات',c:'الاستلقاء على البطن ورفع الذراعين والساقين قليلًا، والنظر إلى الأرض.',e:'رفع الصدر فقط.',s:1.4,A:{P:[0,9],t:0,h1:[98,8],h2:[98,8],f1:[-82,8],f2:[-82,8],a1:180,a2:180},B:{P:[0,9],t:13,h1:[96,36],h2:[96,36],f1:[-80,26],f2:[-80,26],a1:170,a2:170}},
+knee:{n:'الركبة نحو المرفق',m:'البطن والخصر',r:'8 لكل جهة',c:'الوقوف واليدان خلف الرأس، ورفع الركبة مع خفض المرفق المعاكس نحوها.',e:'رفع الركبة فقط.',s:.9,A:{...S,h1:[-6,150],h2:[-6,150]},B:{...S,t:80,h1:[10,150],h2:[8,150],f1:[26,48]}},
+wallpush:{n:'ضغط على الجدار',m:'الصدر والذراعان',r:'8–12 تكرارًا',c:'الجسم خط واحد، وثني المرفقين حتى يقترب الصدر من الجدار ثم الدفع.',e:'الوقوف أقرب إلى الجدار.',s:1.2,wall:62,A:{P:[-7,81],t:70,h1:[59,118],h2:[59,121],f1:[-35,4],f2:[-35,4]},B:{P:[8.5,73.5],t:58,h1:[59,118],h2:[59,121],f1:[-35,4],f2:[-35,4]}},
+kneepush:{n:'ضغط على الركبتين',m:'الصدر والكتفان',r:'5–8 تكرارات',c:'النزول ببطء والجسم خط واحد من الركبتين إلى الرأس.',e:'الضغط على الجدار بدلًا منه.',s:1.3,A:{P:[-15,27],t:33,h1:[27,3],h2:[27,3],f1:[-84,26],f2:[-84,26],a1:150,a2:150},B:{P:[-9,14],t:14,h1:[27,3],h2:[27,3],f1:[-85,27],f2:[-85,27],a1:150,a2:150}},
+dips:{n:'غطس على الكرسي',m:'خلف الذراعين',r:'6–8 تكرارات',c:'اليدان على حافة كرسي ثابت، وثني المرفقين والنزول قليلًا قرب الكرسي.',e:'نزول أقل وقدمان أقرب.',s:1.2,chair:1,A:{P:[0,48],t:90,h1:[-14,46],h2:[-14,46],f1:[48,4],f2:[48,4]},B:{P:[4,28],t:90,h1:[-14,46],h2:[-14,46],f1:[48,4],f2:[48,4]}},
+taps:{n:'لمس الكتف',m:'الكتفان والبطن',r:'8 لكل يد',c:'الارتكاز على اليدين والركبتين، ولمس الكتف باليد المعاكسة دون ميل الحوض.',e:'إبطاء الحركة ومباعدة الركبتين.',s:1,A:Q,B:{...Q,h1:[30,50]}},
+punch:{n:'لكمات أمامية',m:'الذراعان والنفَس',r:'إيقاع سريع',c:'لكمات متبادلة للأمام مع شد البطن وركبتين مرنتين.',e:'لكمات أبطأ دون مد كامل.',s:.45,A:{P:[0,83],t:86,h1:[54,136],h2:[22,134],f1:[14,4],f2:[-16,4]},B:{P:[0,83],t:86,h1:[22,134],h2:[54,136],f1:[14,4],f2:[-16,4]}},
+jack:{n:'فتح وضم بلا قفز',m:'الجسم كاملًا',r:'إيقاع متوسط',c:'خطوة جانبية مع رفع الذراعين فوق الرأس، ثم الضم. بلا قفز ولا إزعاج.',e:'رفع الذراعين إلى مستوى الكتف.',s:.7,front:1,A:F,B:{P:[0,80],t:90,h1:[34,174],h2:[-34,174],f1:[34,4],f2:[-34,4]}},
+butt:{n:'الكعب نحو الخلف',m:'خلف الفخذ والنفَس',r:'إيقاع متوسط',c:'ثني الركبة وتقريب الكعب من الخلف بالتبادل، والركبتان متجاورتان.',e:'إبطاء الإيقاع.',s:.5,A:{...S,f1:[-34,54],a1:-100,h1:[28,108],h2:[-16,98]},B:{...S,f2:[-34,54],a2:-100,h1:[-16,98],h2:[28,108]}},
+cat:{n:'القطة والبقرة',m:'مرونة الظهر',r:'حركة مع النفَس',c:'تقويس الظهر للأعلى مع الزفير، ثم خفض البطن ورفع النظر مع الشهيق.',e:'مدى حركة أصغر.',s:2,A:{...Q,c:18,o:-45},B:{...Q,c:-14,o:25}},
+child:{n:'وضعية الطفل',m:'إطالة الظهر',r:'ثبات وتنفس',c:'الجلوس على الكعبين ومد الذراعين للأمام وإرخاء الكتفين.',e:'وضع وسادة تحت الصدر.',s:2.4,A:{P:[-42,23],t:-6,c:8,h1:[56,4],h2:[56,4],f1:[-44,5],f2:[-44,5],a1:180,a2:180},B:{P:[-42,22],t:-7,c:10,h1:[56,4],h2:[56,4],f1:[-44,5],f2:[-44,5],a1:180,a2:180}},
+fold:{n:'انحناء للأمام',m:'إطالة خلف الساق',r:'ثبات وتنفس',c:'الانحناء من الورك بركبتين مرنتين وترك الرأس والذراعين يتدليان.',e:'إسناد اليدين إلى الفخذين.',s:2.4,A:{P:[-12,83],t:-28,c:6,h1:[36,14],h2:[33,14],f1:[0,4],f2:[0,4],o:-40},B:{P:[-12,83],t:-34,c:8,h1:[34,10],h2:[31,10],f1:[0,4],f2:[0,4],o:-40}},
+quad:{n:'إطالة الفخذ الأمامي',m:'إطالة',r:'نصف الوقت لكل ساق',c:'مسك القدم خلف الجسم والاستناد إلى الجدار. تبديل الساق في المنتصف.',e:'مسك طرف البنطال بدل القدم.',s:2.4,wall:46,A:{...S,f1:[-18,80],a1:120,h1:[-16,85],h2:[43,122]},B:{...S,f1:[-19,82],a1:120,h1:[-17,87],h2:[43,122]}}
+};
+const rad=Math.PI/180;
+function ik(a,b,l1,l2,s){let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||.01;const D=Math.min(Math.max(d,5),l1+l2-.2),an=Math.atan2(dy,dx),e=[a[0]+D*Math.cos(an),a[1]+D*Math.sin(an)],q=Math.acos(Math.max(-1,Math.min(1,(l1*l1+D*D-l2*l2)/(2*l1*D))));return[[a[0]+l1*Math.cos(an+s*q),a[1]+l1*Math.sin(an+s*q)],e]}
+const mix=(a,b,u)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*u):a+(b-a)*u;
+function pose(x,u,g){
+  const p={};for(const k of['P','t','h1','h2','f1','f2'])p[k]=mix(x.A[k],x.B[k],u);for(const k of['a1','a2','c','o'])p[k]=mix(x.A[k]||0,x.B[k]||0,u);
+  const m=g==='m',f=x.front,top=m?'#4f8fb5':'#f0669b',top2=m?'#3c7294':'#d34d83',leg=m?'#28455c':'#6b1f4b',leg2=m?'#1d3447':'#521539',skin='#f3c3a4',hair='#4a2418';
+  const T=p.t*rad,sh=[p.P[0]+48*Math.cos(T),p.P[1]+48*Math.sin(T)],H=(p.t+p.o)*rad,hd=[sh[0]+24*Math.cos(H),Math.max(13,sh[1]+24*Math.sin(H))];
+  const sw=f?14:0,hw=f?8:0,o=(a,d)=>[a[0]+d,a[1]],xy=a=>a[0].toFixed(1)+' '+(-a[1]).toFixed(1);
+  const arm=(h,s,c)=>{const a=o(sh,s*sw),[e,w]=ik(a,h,27,26,f?s:-1);return`<path d="M${xy(a)}L${xy(e)}L${xy(w)}" stroke="${c}" stroke-width="10"/><circle cx="${w[0]}" cy="${-w[1]}" r="5" fill="${skin}"/>`};
+  const lg=(ft,an,s,c)=>{const a=o(p.P,s*hw),[k,e]=ik(a,ft,42,42,f?s:1),A=an*rad,tx=f?[e[0]+s*5,e[1]-1]:[e[0]+11*Math.cos(A),e[1]+11*Math.sin(A)];return`<path d="M${xy(a)}L${xy(k)}" stroke="${c}" stroke-width="17"/><path d="M${xy(k)}L${xy(e)}" stroke="${c}" stroke-width="12"/><path d="M${xy(e)}L${xy(tx)}" stroke="#fff" stroke-width="8"/>`};
+  const mid=[(p.P[0]+sh[0])/2-p.c*Math.sin(T)*1.2,(p.P[1]+sh[1])/2+p.c*Math.cos(T)*1.2];
+  const torso=f?`<path d="M${sh[0]-14} ${-sh[1]}L${sh[0]+14} ${-sh[1]}L${p.P[0]+7} ${-p.P[1]-20}L${p.P[0]+9} ${-p.P[1]}L${p.P[0]-9} ${-p.P[1]}L${p.P[0]-7} ${-p.P[1]-20}Z" fill="${top}" stroke="${top}" stroke-width="10"/>`:`<path d="M${xy(p.P)}Q${xy(mid)} ${xy(sh)}" stroke="${top}" stroke-width="21"/>`;
+  const bk=[hd[0]-Math.sin(H)*(f?0:14)+(f?0:5*Math.cos(H)),hd[1]+Math.cos(H)*(f?0:14)+(f?15:5*Math.sin(H))],fc=[hd[0]+Math.sin(H)*3,hd[1]-Math.cos(H)*3];
+  const ey=f?`<circle cx="${hd[0]-4}" cy="${-hd[1]}" r="1.4" fill="${hair}"/><circle cx="${hd[0]+4}" cy="${-hd[1]}" r="1.4" fill="${hair}"/>`:`<circle cx="${hd[0]+Math.sin(H)*8}" cy="${-(hd[1]-Math.cos(H)*8)}" r="1.5" fill="${hair}"/>`;
+  const head=`<path d="M${xy(sh)}L${xy(hd)}" stroke="#e5ab8b" stroke-width="9"/>${m?'':`<circle cx="${bk[0]}" cy="${-bk[1]}" r="6.5" fill="${hair}"/>`}<circle cx="${hd[0]}" cy="${-hd[1]}" r="13" fill="${hair}"/><circle cx="${f?hd[0]:fc[0]}" cy="${-(f?hd[1]-3:fc[1])}" r="10.6" fill="${skin}"/>${ey}`;
+  return `<ellipse cx="${p.P[0]}" cy="3" rx="62" ry="4" fill="#5b1a3f" opacity=".13"/>${x.wall?`<rect x="${x.wall>0?x.wall+4:x.wall-10}" y="-186" width="6" height="188" rx="3" fill="#c78aa6"/>`:''}${x.chair?`<g fill="#b06a86"><rect x="-62" y="-46" width="50" height="7" rx="3"/><rect x="-60" y="-94" width="6" height="96" rx="3"/><rect x="-20" y="-42" width="6" height="44" rx="3"/></g>`:''}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${arm(p.h2,-1,f?top:top2)}${lg(p.f2,p.a2,-1,f?leg:leg2)}${f?lg(p.f1,p.a1,1,leg)+torso+head+arm(p.h1,1,top)+arm(p.h2,-1,top):lg(p.f1,p.a1,1,leg)+torso+head+arm(p.h1,1,top)}</g>`;
+}
+const sex=()=>st.profile?.g||'f';
+const figure=(id,u=1,live)=>`<svg viewBox="-124 -188 236 200" ${live?`data-ex="${id}"`:''} role="img" aria-label="${EX[id].n}">${pose(EX[id],u,sex())}</svg>`;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(t){if(!still&&!(run&&run.paused))document.querySelectorAll('svg[data-ex]').forEach(s=>{const x=EX[s.dataset.ex],v=(t/1000/x.s)%2,w=v<1?v:2-v;s.innerHTML=pose(x,w*w*(3-2*w),sex())});requestAnimationFrame(tick)}
+
+/* ---------- الخطة ---------- */
+const DAYS=[{o:0,n:'الجزء السفلي',ex:['squat','bridge','sideleg','calf','kick','lunge']},{o:2,n:'البطن والظهر',ex:['deadbug','birddog','plank','crunch','superman','knee']},{o:4,n:'الجزء العلوي',ex:['wallpush','taps','circles','dips','punch','kneepush']},{o:5,n:'كارديو خفيف وإطالة',ex:['jack','butt','punch','march','knee','squat']}];
+const WEEKS=[{n:'التعوّد',w:30,r:25,x:2},{n:'الثبات',w:35,r:25,x:2},{n:'التقدّم',w:35,r:20,x:3},{n:'القوة',w:40,r:20,x:3}];
+const SWAP={lean:[0,'calf','march'],tone:[0,'calf','wallsit'],strong:[2,'circles','plank'],fit:[1,'crunch','bridge']};
+function session(i){const w=Math.floor(i/4),d=DAYS[i%4],W=WEEKS[w];let ex=[...d.ex];const s=SWAP[st.goal];if(s&&s[0]===i%4)ex=ex.map(e=>e===s[1]?s[2]:e);
+  const work=Math.max(20,W.w+(st.adj||0)),steps=[];const go=(id,s,k)=>steps.push({id,s,k});
+  go('march',60,'إحماء');go('circles',30,'إحماء');
+  for(let r=0;r<W.x;r++)ex.forEach((id,n)=>{steps.push({id,s:r||n?W.r:12,rest:1,k:`الجولة ${r+1} من ${W.x}`});go(id,work,`الجولة ${r+1} من ${W.x}`)});
+  const end=i%4===3?['cat','child','fold','quad']:i%4===0?['quad','fold']:['cat','child'];end.forEach(id=>{steps.push({id,s:10,rest:1,k:'إطالة'});go(id,30,'إطالة')});
+  return{i,w,n:d.n,ex,end,steps,work,rounds:W.x,min:Math.round(steps.reduce((a,s)=>a+s.s,0)/60)}}
+const TOTAL=16,doneN=()=>Object.keys(st.done).length,nextI=()=>{for(let i=0;i<TOTAL;i++)if(!st.done[i])return i;return-1},date=i=>add(st.start,Math.floor(i/4)*7+DAYS[i%4].o);
+
+/* ---------- الحالة والحفظ ---------- */
+const KEY='coach-ali-v1',blank=()=>({v:1,profile:null,shape:2,dist:'even',goal:'lean',start:key(),done:{},steps:{},target:6000,adj:0,gift:'',opened:false,upd:0});
+let st=blank(),tab='today',run=null,view=null,draft={w:'',h:'',a:'',g:'f',ok:true},obStep=0,remote=null,ready=false,pushT;
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)st={...st,...j}}catch{}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+let busy=false,dirty=false;async function push(){if(!remote||!ready)return;if(busy){dirty=true;return}busy=true;try{await remote.set({json:JSON.stringify(st),upd:st.upd})}catch{}busy=false;if(dirty){dirty=false;push()}}
+function save(){st.upd=Date.now();local();clearTimeout(pushT);pushT=setTimeout(push,600)}
+async function sync(){try{const u=await window.claude?.use?.('user'),db=await window.claude?.use?.('db');if(!u||!db)return;const id=await u.id();if(!id)return;const doc=db.doc('data/users/'+id+'/app/state'),s=await doc.get();if(s.metadata?.fromCache)return;remote=doc;ready=true;
+  if(s.exists){const d=s.data();if((d.upd||0)>(st.upd||0)){const j=JSON.parse(d.json);if(j.v===1){st={...blank(),...j};local();if(!run)render()}return}}if(st.upd)push()}catch{}}
+
+/* ---------- المكافآت ---------- */
+const stepsAll=()=>Object.values(st.steps).reduce((a,b)=>a+b,0),wk=w=>[0,1,2,3].every(d=>st.done[w*4+d]);
+const points=()=>doneN()*50+[0,1,2,3].filter(wk).length*100+Object.values(st.steps).filter(s=>s>=st.target).length*20;
+const BADGES=[['أول جلسة','#ff9dbf','1',()=>doneN()>0],['الأسبوع الأول','#f0669b','أ1',()=>wk(0)],['الأسبوع الثاني','#e0508a','أ2',()=>wk(1)],['الأسبوع الثالث','#c93277','أ3',()=>wk(2)],['الأسبوع الرابع','#a81d60','أ4',()=>wk(3)],['هدف الخطوات','#ff9a7a','هـ',()=>Object.values(st.steps).some(s=>s>=st.target)],['50 ألف خطوة','#e8705a','50',()=>stepsAll()>=5e4],['نصف الخطة','#d99a3a','½',()=>doneN()>=8],['بطولة الخطة','#ffb52e','16',()=>doneN()>=TOTAL]];
+const medal=(c,t,on)=>`<svg viewBox="0 0 72 82" class="${on?'':'off'}"><path d="M22 46 14 80l12-7 7 9 6-32zM50 46l8 34-12-7-7 9-6-32z" fill="${on?'#b81d5e':'#a88'}"/><circle cx="36" cy="32" r="30" fill="${on?c:'#b9a0ab'}"/><path d="M36 2a30 30 0 0 1 0 60z" fill="#5b1a3f" opacity=".14"/><circle cx="36" cy="32" r="22" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/><text x="36" y="40" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,Tajawal">${t}</text></svg>`;
+const box=o=>`<svg viewBox="0 0 220 170" style="width:100%;max-width:250px;margin:auto" aria-hidden="true"><ellipse cx="110" cy="160" rx="80" ry="7" fill="#5b1a3f" opacity=".25"/><path d="M40 78h140v72a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z" fill="#ffe3ec"/><path d="M110 78h70v72a8 8 0 0 1-8 8h-62z" fill="#f9bcd2"/><path d="M98 78h24v80H98z" fill="#ffb52e"/><g ${o?'transform="rotate(-16 40 70) translate(-6 -26)"':''}><rect x="30" y="54" width="160" height="28" rx="7" fill="#fff"/><path d="M98 54h24v28H98z" fill="#ffb52e"/><path d="M110 54C84 56 62 40 74 26s32 6 36 28C114 32 134 12 146 26s-10 30-36 28z" fill="none" stroke="#ffb52e" stroke-width="10" stroke-linejoin="round"/></g></svg>`;
+
+/* ---------- الشاشات ---------- */
+const chips=(a,v,act)=>`<div class="chips">${a.map(([k,n])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('')}</div>`;
+function onboard(){
+  app.className='full';$('#nav').hidden=true;
+  if(obStep===0)app.innerHTML=`<section class="hero" style="min-height:100vh;border-radius:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 30px"><h1 style="font-size:clamp(50px,16vw,72px)">المدرب علي</h1><p style="font-size:19px">تمارين رشاقة منزلية في 4 أسابيع، بلا أجهزة</p><div style="flex:1;display:grid;place-items:center;width:100%;position:relative;padding-block:14px"><div style="position:absolute;width:min(80vw,330px);aspect-ratio:1;border-radius:50%;background:#e85792"></div><div style="position:relative">${body({k:1.6,arm:['up','hip'],h:350})}</div></div><button class="btn w" data-act="ob" data-v="1" style="max-width:420px">لنبدأ</button></section>`;
+  if(obStep===1)app.innerHTML=`<div class="wrap stack" style="padding-block:30px"><h1>البيانات الأساسية</h1><p class="soft">تُستخدم لاختيار الرسم الأقرب وضبط الخطة، وتبقى خاصة.</p>
+   ${[['w','الوزن','كجم'],['h','الطول','سم'],['a','العمر','سنة']].map(([k,n,u])=>`<div class="field"><label for="i-${k}">${n}</label><input id="i-${k}" data-f="${k}" inputmode="decimal" autocomplete="off" maxlength="5" value="${esc(draft[k])}"><span>${u}</span></div>`).join('')}
+   <h3>النوع</h3>${chips([['f','أنثى'],['m','ذكر']],draft.g,'sex')}
+   <h3>هل يوجد ألم أو إصابة أو حمل أو ولادة حديثة؟</h3>${chips([['1','لا'],['0','نعم']],draft.ok?'1':'0','ok')}
+   <p id="err" role="alert" style="color:var(--pinkText);font-weight:700"></p><button class="btn" data-act="data">التالي</button></div>`;
+  if(obStep===2){const s=guess(st.profile);app.innerHTML=`<div class="wrap stack" style="padding-block:30px"><h1>الشكل الحالي</h1><p class="soft">اختيار تقريبي من الوزن والطول، ويمكن تغييره.</p><div class="shapes" style="row-gap:18px;padding-top:8px">${SHAPES.map((n,k)=>`<button class="shape" data-act="shape" data-v="${k}" aria-pressed="${k===st.shape}">${k===s?'<i>الأقرب</i>':''}${body({k,dist:st.dist,g:sex()})}${st.profile.g==='m'?['نحيل','رشيق','متوازن','ممتلئ قليلًا','ممتلئ','ممتلئ أكثر'][k]:n}</button>`).join('')}</div><h3>توزيع الجسم</h3>${chips(DISTS,st.dist,'dist')}<button class="btn" data-act="ob" data-v="3">التالي</button><button class="link" data-act="ob" data-v="1">تعديل البيانات</button></div>`}
+  if(obStep===3){const low=bmi(st.profile)<18.5,young=st.profile.a<18;let g=Object.keys(GOALS);if(low||young)g=['strong','fit'];if(!g.includes(st.goal))st.goal=g[0];
+   app.innerHTML=`<div class="wrap stack" style="padding-block:30px"><h1>شكل الهدف</h1><p class="soft">رسومات بنِسب واقعية. التغيّر يختلف من جسم لآخر، ويحتاج عادةً إلى أشهر من الاستمرار.</p>${low?'<p class="card">الوزن أقل من المعتاد لهذا الطول، لذلك الأهداف هنا للقوة والنشاط لا لإنقاص الوزن. يُفضَّل سؤال الطبيب.</p>':''}<div class="shapes goals">${g.map(k=>`<button class="shape" data-act="goal" data-v="${k}" aria-pressed="${k===st.goal}">${body({k:goalK(k,st.shape),dist:st.dist,g:sex(),arm:GOALS[k][2],h:170})}${GOALS[k][0]}<small>${GOALS[k][1]}</small></button>`).join('')}</div><button class="btn" data-act="finish">${doneN()?'حفظ':'إنشاء الخطة'}</button><button class="link" data-act="ob" data-v="2">رجوع</button></div>`}
+}
+const I={today:'<path d="M3 11 12 4l9 7v9H3zM9 20v-6h6v6"/>',plan:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',steps:'<path d="M3 18h18v-3l-7-2-4-6-3 1-4 1zM10 10l2-1M12 13l2-1"/>',gifts:'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C8 7 7 3 9 3s3 4 3 4 1-4 3-4 1 4-3 4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'},TN={today:'اليوم',plan:'الخطة',steps:'الخطوات',gifts:'المكافآت',me:'حسابي'};
+function render(){
+  if(!st.profile||obStep){if(!st.profile&&obStep>1)obStep=1;return onboard()}
+  app.className='';$('#nav').hidden=false;$('#nav div').innerHTML=Object.keys(TN).map(k=>`<button data-act="tab" data-v="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${TN[k]}</button>`).join('');
+  app.innerHTML=(view!==null?detail:{today,plan,steps,gifts,me}[tab])()}
+function today(){const i=nextI(),t=st.steps[key()]||0;if(i<0)return gifts();const s=session(i),did=Object.values(st.done).some(d=>d.d===key()),due=date(i);
+  return `<section class="hero"><div class="wrap" style="padding-block:20px 24px"><div class="row"><div class="grow"><p>${dname(key())}</p><h1>${did?'أُنجزت جلسة اليوم':due>key()?'يوم راحة ومشي':'جلسة '+s.n}</h1></div><div style="text-align:center"><div class="num" style="font-size:28px;font-weight:800">${fmt(points())}</div>نقطة</div></div><svg viewBox="-124 -188 236 200" data-ex="${s.ex[0]}" style="width:100%;height:232px;background:#ffd3e3;border-radius:26px;margin-block:14px">${pose(EX[s.ex[0]],1,sex())}</svg>${did||due>key()?`<p style="margin-bottom:12px">الجلسة القادمة: ${s.n}، ${due>key()?dname(due):'غدًا'}. الراحة جزء من الخطة.</p>`:`<p style="margin-bottom:12px">الأسبوع ${s.w+1} · ${s.min} دقيقة · ${s.ex.length} تمارين</p>`}<button class="btn w" data-act="open" data-v="${i}">${did||due>key()?'عرض الجلسة القادمة':'بدء الجلسة'}</button></div></section>
+  <div class="wrap stack" style="padding-top:18px"><div class="card"><div class="row"><h3 class="grow">الخطوات اليوم</h3><span class="num" style="font-size:22px;font-weight:700">${fmt(t)} <span class="small soft">من ${fmt(st.target)}</span></span></div><div class="prog" style="margin-block:12px"><i style="width:${Math.min(100,t/st.target*100)}%"></i></div><button class="btn g" data-act="tab" data-v="steps">تسجيل الخطوات</button></div>
+  <div class="card"><div class="row"><h3 class="grow">نحو الهدية الكبرى</h3><b>${doneN()} من ${TOTAL}</b></div><div class="prog" style="margin-top:12px"><i style="width:${doneN()/TOTAL*100}%"></i></div></div></div>`}
+function plan(){const n=nextI();return `<div class="wrap stack" style="padding-top:26px"><h1>خطة 4 أسابيع</h1><p class="soft">4 جلسات أسبوعيًا، وبينها أيام راحة. الهدف: ${GOALS[st.goal][0]}.</p>${n>=0&&date(n)!==key()?`<button class="btn g" data-act="shift">جعل الجلسة القادمة اليوم</button>`:''}${WEEKS.map((W,w)=>`<h2 style="margin-top:24px">الأسبوع ${w+1}: ${W.n}</h2><p class="soft small">${W.x} جولات · ${Math.max(20,W.w+st.adj)} ثانية عمل · ${W.r} راحة</p><div class="week">${[0,1,2,3,4,5,6].map(o=>{const d=DAYS.findIndex(x=>x.o===o),i=w*4+d;if(d<0)return `<div class="day rest"><span class="dot"></span>${DN[parse(add(st.start,w*7+o)).getDay()]}: راحة أو مشي خفيف</div>`;const s=session(i),ok=st.done[i];return `<button class="day ${ok?'done':''} ${i===n?'next':''}" data-act="open" data-v="${i}"><span class="dot">${ok?'✓':i+1}</span><span class="grow" style="flex:1"><b>${s.n}</b><span class="small soft">${dname(date(i))}</span></span><span class="small">${s.min} د</span></button>`}).join('')}</div>`).join('')}</div>`}
+function detail(){const s=session(view),n=nextI(),lock=view>n&&n>=0;return `<div class="wrap stack" style="padding-top:20px"><button class="link" data-act="back">رجوع</button><h1>${s.n}</h1><p class="soft">الأسبوع ${s.w+1} · ${s.min} دقيقة · ${s.rounds} جولات</p>${lock?'<p class="card">تُفتح هذه الجلسة بعد إكمال الجلسات السابقة.</p>':`<button class="btn" data-act="start" data-v="${view}">${st.done[view]?'إعادة الجلسة':'بدء الجلسة'}</button>`}${[['إحماء',['march','circles'],['60 ثانية','30 ثانية']],['التمارين',s.ex],['إطالة',s.end]].map(([t,a,q])=>`<h3 style="margin-top:20px">${t}</h3>${a.map((id,j)=>`<div class="ex" style="margin-top:8px">${figure(id)}<div><b>${EX[id].n}</b><div class="small soft">${EX[id].m}</div><div class="small">${q?q[j]:t==='إطالة'?'30 ثانية':s.work+' ثانية، '+EX[id].r}</div></div></div>`).join('')}`).join('')}</div>`}
+/* عدّاد الخطوات: قمم تسارع الحركة، والشاشة مفتوحة */
+let avg=9.8,sm=0,up=false,last=0;
+function motion(e){const a=e.accelerationIncludingGravity;if(!walk?.t||!a||a.x==null)return;const m=Math.hypot(a.x,a.y,a.z),now=Date.now();avg+=(m-avg)*.04;sm+=((m-avg)-sm)*.35;walk.live=true;
+  if(!up&&sm>.9&&now-last>280){up=true;if(now-last<2000||!last)walk.n=(walk.n||0)+1;last=now}else if(up&&sm<.2)up=false}
+async function sensor(){try{const D=window.DeviceMotionEvent;if(!D)return false;if(D.requestPermission&&await D.requestPermission()!=='granted')return false;removeEventListener('devicemotion',motion);addEventListener('devicemotion',motion);return true}catch{return false}}
+const wsteps=()=>walk?walk.live?walk.n||0:Math.round(walked()/60000*100):0;
+let walk=null;const walked=()=>walk?walk.ms+(walk.t?Date.now()-walk.t:0):0;
+function steps(){const t=st.steps[key()]||0,D=[6,5,4,3,2,1,0].map(n=>add(key(),-n)),mx=Math.max(st.target,...D.map(d=>st.steps[d]||0));
+  return `<section class="hero"><div class="wrap" style="padding-block:24px 28px;text-align:center"><h1>خطوات اليوم</h1><div class="big num" style="font-size:72px;margin-block:12px">${fmt(t)}</div><div class="prog" style="background:#a81d60"><i style="width:${Math.min(100,t/st.target*100)}%"></i></div><p style="margin-top:8px">${t>=st.target?'اكتمل هدف اليوم، +20 نقطة':'باقي '+fmt(st.target-t)+' خطوة للهدف'}</p></div></section>
+  <div class="wrap stack" style="padding-top:18px"><div class="card stack"><h3>تسجيل من تطبيق صحتي</h3><p class="small soft">الآيفون يعدّ الخطوات تلقائيًا في تطبيق «صحتي». يُكتب مجموع اليوم هنا.</p><div class="row"><input id="stepin" aria-label="مجموع خطوات اليوم" inputmode="numeric" maxlength="6" placeholder="${t||'مثال 4200'}" style="flex:1;height:54px;border:0;border-radius:18px;background:var(--blush);text-align:center;font-size:20px"><button class="btn" data-act="setsteps" style="width:auto">حفظ</button></div></div>
+  <div class="card stack"><h3>عدّاد المشي</h3><p class="small soft">يعدّ الخطوات من حركة الجوال أثناء حمله والشاشة مفتوحة. وعند رفض إذن الحركة يعرض تقديرًا بمعدل 100 خطوة في الدقيقة.</p><div class="row"><div class="grow num" id="walk" style="font-size:26px;font-weight:700"></div><button class="btn" data-act="walk" style="width:auto">${walk?.t?'إيقاف':walk?'متابعة':'بدء'}</button></div>${walk&&!walk.t?'<button class="btn g" data-act="addwalk">إضافة إلى خطوات اليوم</button>':''}</div>
+  <div class="card"><h3>آخر 7 أيام</h3><div class="bars" style="margin-top:12px">${D.map(d=>{const v=st.steps[d]||0;return `<div>${v?fmt(v/100)/10+'k':''}<i style="height:${v/mx*72}%"></i>${DN[parse(d).getDay()].replace('ال','')}</div>`}).join('')}</div></div>
+  <div class="card stack"><h3>الهدف اليومي</h3>${chips([4000,6000,8000,10000].map(n=>[n,fmt(n)]),st.target,'target')}</div></div>`}
+function gifts(){const d=doneN(),full=d>=TOTAL;return `<section class="hero"><div class="wrap" style="padding-block:24px 28px;text-align:center"><h1>${full?'اكتملت الخطة كاملة':'الهدية الكبرى'}</h1><div style="margin-block:14px">${box(full&&st.opened)}</div>${full?st.opened?`<p style="font-size:21px;font-weight:700;white-space:pre-wrap">${esc(st.gift||'مبارك! 16 جلسة كاملة بالصبر والاستمرار. تستحقين هدية تختارينها بنفسك.')}</p>`:'<button class="btn w" data-act="openbox">فتح الهدية</button>':`<p>تُفتح بعد ${TOTAL-d===1?'جلسة واحدة':TOTAL-d===2?'جلستين':(TOTAL-d)+(TOTAL-d>10?' جلسة':' جلسات')}</p><div class="prog" style="background:#a81d60;margin-top:10px"><i style="width:${d/TOTAL*100}%"></i></div>`}</div></section>
+  <div class="wrap stack" style="padding-top:20px"><div class="row"><h2 class="grow">الأوسمة</h2><b class="num" style="font-size:24px">${fmt(points())} نقطة</b></div><p class="small soft">الجلسة 50، والأسبوع المكتمل 100، وهدف الخطوات اليومي 20.</p><div class="badges">${BADGES.map(([n,c,t,f])=>`<div>${medal(c,t,f())}${n}</div>`).join('')}</div>${full?'<button class="btn" data-act="again">بدء دورة جديدة</button>':''}</div>`}
+let wipe=false;
+function me(){const p=st.profile;return `<div class="wrap stack" style="padding-top:26px"><h1>حسابي</h1><div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;text-align:center">${[['الآن',body({k:st.shape,dist:st.dist,g:p.g,h:190})],['الهدف: '+GOALS[st.goal][0],body({k:goalK(st.goal,st.shape),dist:st.dist,g:p.g,arm:GOALS[st.goal][2],h:190})]].map(([n,b])=>`<div style="display:grid;justify-items:center">${b}<b>${n}</b></div>`).join('')}</div><p class="soft" style="text-align:center;margin-top:10px">${p.w} كجم · ${p.h} سم · ${p.a} سنة</p><button class="btn g" data-act="edit" style="margin-top:12px">تعديل البيانات والهدف</button></div>
+  <div class="card stack"><h3>الرسالة السرية للهدية</h3><p class="small soft">${st.gift?'الرسالة محفوظة ومخفية حتى إكمال 16 جلسة. كتابة رسالة جديدة تستبدلها.':'يكتبها الزوج، وتبقى مخفية حتى إكمال 16 جلسة.'}</p><textarea id="gift" maxlength="300" aria-label="رسالة الهدية" placeholder="مثال: عشاء في المطعم الذي تحبينه"></textarea><button class="btn" data-act="gift">حفظ وإخفاء</button></div>
+  <div class="card stack"><h3>نسخة احتياطية</h3><p class="small soft">رمز يحفظ التقدّم، ويمكن لصقه في جوال آخر.</p><button class="btn g" data-act="copy">نسخ الرمز</button><input id="restore" aria-label="رمز الاستعادة" placeholder="لصق الرمز هنا" autocomplete="off" style="width:100%;height:50px;border:2px solid var(--line);border-radius:16px;background:none;padding-inline:14px"><button class="btn g" data-act="restore">استعادة</button></div>
+  <p class="small soft">التمارين إرشاد عام لا يغني عن الطبيب. يجب التوقف عند ألم حاد أو دوخة أو ألم في الصدر.</p><button class="link" data-act="wipe">${wipe?'تأكيد: مسح كل التقدّم نهائيًا':'مسح كل البيانات'}</button></div>`}
+
+/* ---------- مشغّل الجلسة ---------- */
+let ac,lock;const beep=(f=660,d=.12)=>{try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const wake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch{}};
+function start(i){$('#toast').hidden=true;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}wake();run={i,s:session(i),n:0,left:0,paused:false,skip:0,easy:!st.profile.ok};load(0)}
+function load(n){run.n=n;if(n>=run.s.steps.length)return finish();run.left=run.s.steps[n].s;run.end=Date.now()+run.left*1000;draw()}
+function draw(){const p=$('#play'),q=run.s.steps[run.n],x=EX[q.id];p.hidden=false;
+  p.innerHTML=`<div class="bar"><i style="width:${run.n/run.s.steps.length*100}%"></i></div><div class="stage" style="${q.rest?'opacity:.75':''}">${figure(q.id,still?1:0,1)}</div><div class="wrap stack" style="padding-block:14px 22px;width:100%;text-align:center"><p class="soft small">${q.k}</p><h2 style="font-size:28px">${q.rest?'راحة. التالي: '+x.n:x.n}</h2><div class="time num" id="time">${Math.ceil(run.left)}</div><p style="min-height:54px">${q.rest?x.m+' · '+x.r:run.easy?'الأسهل: '+x.e:x.c}</p><div class="ctl"><button data-act="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2.5v14H5z"/></svg></button><button class="main" data-act="pause" aria-label="${run.paused?'متابعة':'إيقاف مؤقت'}"><svg viewBox="0 0 24 24" style="width:36px">${run.paused?'<path d="M7 4v16l13-8z"/>':'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'}</svg></button><button data-act="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM16.500 5H19v14h-2.500z"/></svg></button></div><div class="row" style="justify-content:space-between"><button class="link" data-act="easy">${run.easy?'الحركة الأساسية':'حركة أسهل'}</button><button class="link" data-act="quit">${run.quit?'تأكيد الإنهاء':'إنهاء'}</button></div></div>`}
+setInterval(()=>{if(walk?.t&&$('#walk'))showWalk();if(!run||run.paused||run.over)return;const b=Math.ceil(run.left);run.left=(run.end-Date.now())/1000;const c=Math.ceil(run.left);if(c!==b){if(c>0&&c<4)beep();if($('#time'))$('#time').textContent=Math.max(0,c)}if(run.left<=0){beep(run.s.steps[run.n].rest?990:520,.35);load(run.n+1)}},200);
+const showWalk=()=>{const e=$('#walk');if(e){const s=Math.floor(walked()/1000);e.textContent=pad(Math.floor(s/60))+':'+pad(s%60)+(s?walk.live?'  · '+fmt(wsteps())+' خطوة':'  ≈ '+fmt(wsteps()):'')}};
+document.addEventListener('visibilitychange',()=>{if(!run||run.over)return;if(document.hidden){if(!run.paused)pause()}else wake()});
+function pause(){run.paused=!run.paused;if(!run.paused)run.end=Date.now()+run.left*1000;draw()}
+function finish(){run.over=true;const work=run.s.steps.filter(s=>!s.rest).length,ok=run.skip<=work/2,first=ok&&!st.done[run.i],b4=BADGES.map(b=>b[3]());if(first){st.done[run.i]={d:key()};save()}const nb=BADGES.filter((b,i)=>!b4[i]&&b[3]());
+  const p=$('#play');p.hidden=false;p.innerHTML=`<div style="background:var(--pink);color:#fff;min-height:100%;display:grid;align-content:center;text-align:center;padding:24px"><div class="stack" style="max-width:480px;margin:auto;width:100%"><div style="display:grid;justify-items:center">${body({k:goalK(st.goal,st.shape),dist:st.dist,g:sex(),arm:'up',h:230})}</div><h1>${ok?'اكتملت الجلسة':'انتهت الجلسة'}</h1><p>${ok?first?'+50 نقطة':'إعادة ممتازة، والنقاط محسوبة من قبل.':'تُحتسب الجلسة عند أداء نصف التمارين على الأقل.'}</p>${nb.length?`<div style="display:flex;justify-content:center;gap:16px">${nb.map(b=>`<div style="width:96px">${medal(b[1],b[2],1)}${b[0]}</div>`).join('')}</div>`:''}${ok?`<h3>كيف كانت الشدة؟</h3><div class="row">${[['5','سهلة'],['0','مناسبة'],['-5','صعبة']].map(([v,n])=>`<button class="btn w" data-act="feel" data-v="${v}" style="padding-inline:4px">${n}</button>`).join('')}</div>`:'<button class="btn w" data-act="feel" data-v="0">العودة</button>'}</div></div>`}
+function close(){run=null;$('#play').hidden=true;$('#play').innerHTML='';try{lock?.release()}catch{}view=null;render();scrollTo(0,0)}
+
+/* ---------- الأوامر ---------- */
+const act={
+ob(v){obStep=+v;render();scrollTo(0,0)},sex(v){draft.g=v;render()},ok(v){draft.ok=v==='1';render()},
+data(){const w=num(draft.w),h=num(draft.h),a=num(draft.a),e=!(w>=30&&w<=250)?'الوزن بين 30 و250 كجم.':!(h>=120&&h<=220)?'الطول بالسنتيمتر، بين 120 و220.':!(a>=13&&a<=90)?'العمر بين 13 و90 سنة.':'';if(e){$('#err').textContent=e;return}
+  st.profile={w,h,a:Math.round(a),g:draft.g,ok:draft.ok};st.shape=guess(st.profile);if(!draft.ok)toast('يُفضَّل سؤال الطبيب قبل البدء. ستظهر الحركات الأسهل تلقائيًا.');else if(a>=60||bmi(st.profile)>=35)toast('يُفضَّل سؤال الطبيب قبل بدء برنامج جديد.');act.ob(2)},
+shape(v){st.shape=+v;render()},dist(v){st.dist=v;render()},goal(v){st.goal=v;render()},finish(){obStep=0;if(!doneN())st.start=key();save();tab='today';render();scrollTo(0,0)},
+tab(v){tab=v;view=null;wipe=false;render();showWalk();scrollTo(0,0)},open(v){view=+v;render();scrollTo(0,0)},back(){view=null;render()},start(v){start(+v)},
+shift(){const i=nextI();st.start=add(key(),-(Math.floor(i/4)*7+DAYS[i%4].o));save();render();toast('أصبحت الجلسة القادمة اليوم')},
+next(){if(!run.s.steps[run.n].rest)run.skip++;run.paused=false;load(run.n+1)},prev(){run.paused=false;load(Math.max(0,run.n-1))},pause,easy(){run.easy=!run.easy;draw()},quit(){if(run.quit)return close();run.quit=true;draw()},
+feel(v){if(+v){st.adj=Math.max(-10,Math.min(10,(st.adj||0)+ +v));save()}if(doneN()>=TOTAL)tab='gifts';close()},
+setsteps(){const n=num($('#stepin').value);if(!(n>=0&&n<=99999)){toast('اكتبي رقمًا بين 0 و99999');return}const b=(st.steps[key()]||0)>=st.target;st.steps[key()]=Math.round(n);save();render();showWalk();toast(!b&&n>=st.target?'هدف اليوم مكتمل، +20 نقطة':'تم الحفظ')},
+async walk(){if(!walk?.t){const q=sensor();wake();await q}if(!walk)walk={ms:0,t:Date.now(),n:0};else if(walk.t){walk.ms=walked();walk.t=0}else walk.t=Date.now();render();showWalk()},
+addwalk(){st.steps[key()]=(st.steps[key()]||0)+wsteps();walk=null;save();render();showWalk();toast('أُضيفت الخطوات')},
+target(v){st.target=+v;save();render();showWalk()},openbox(){st.opened=true;save();render()},again(){st.done={};st.opened=false;st.gift='';st.start=key();save();tab='today';render();scrollTo(0,0)},
+edit(){const p=st.profile;draft={w:p.w,h:p.h,a:p.a,g:p.g,ok:p.ok};act.ob(1)},gift(){const v=$('#gift').value.trim();if(!v){toast('الرسالة فارغة');return}st.gift=v;save();render();toast('حُفظت الرسالة وأُخفيت')},
+async copy(){try{await navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(st)))));toast('نُسخ الرمز')}catch{toast('تعذّر النسخ')}},
+restore(){try{const j=JSON.parse(decodeURIComponent(escape(atob($('#restore').value.trim()))));if(j.v!==1||!j.profile)throw 0;for(const k of['w','h','a'])j.profile[k]=+j.profile[k]||0;st={...blank(),...j};save();render();toast('تمت الاستعادة')}catch{toast('الرمز غير صحيح')}},
+wipe(){if(!wipe){wipe=true;const y=scrollY;render();scrollTo(0,y);return}wipe=false;st=blank();draft={w:'',h:'',a:'',g:'f',ok:true};save();obStep=0;render();scrollTo(0,0)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.dataset.f)draft[e.target.dataset.f]=e.target.value;snap()});
+const hot=window.claude?.hot,snap=()=>hot?.snapshot?.(()=>({draft,obStep,tab,view,walk,stp:$('#stepin')?.value||'',gf:$('#gift')?.value||'',run:run&&!run.over?{i:run.i,n:run.n,left:run.left,skip:run.skip,easy:run.easy}:null}));
+function boot(d){d=d||{};if(d.draft){draft=d.draft;obStep=d.obStep;tab=d.tab;view=d.view;walk=d.walk}render();showWalk();if(d.stp&&$('#stepin'))$('#stepin').value=d.stp;if(d.gf&&$('#gift'))$('#gift').value=d.gf;if(d.run&&st.profile){run={...d.run,s:session(d.run.i),paused:true};draw()}snap();requestAnimationFrame(tick);sync()}
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>
