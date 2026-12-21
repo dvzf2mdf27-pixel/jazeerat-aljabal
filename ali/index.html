@@ -427,7 +427,7 @@ wipe(){if(!wipe){wipe=true;const y=scrollY;render();scrollTo(0,y);return}wipe=fa
 for(const g of['gesturestart','gesturechange','dblclick','contextmenu'])document.addEventListener(g,e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()},{passive:false});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b.dataset.v)});
 document.addEventListener('input',e=>{if(e.target.dataset.f)draft[e.target.dataset.f]=e.target.value;snap()});
-const VER='20261221165522';
+const VER='20261221165640';
 /* تحديث تلقائي عند فتح التطبيق أو العودة إليه */
 async function fresh(){if(window.claude||!/^http/.test(location.protocol)||run)return;try{const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VER||run||/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;if(sessionStorage.getItem('tried')===v)return;sessionStorage.setItem('tried',v);location.replace('./?v='+v)}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
