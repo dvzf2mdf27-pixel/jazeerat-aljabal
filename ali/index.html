@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Geeza Pro",Tahoma,sans-serif;overflow-x:hidden}
-h1,h2,h3,.num,.btn{font-family:"Baloo Bhaijaan 2",Tajawal,"Geeza Pro",Tahoma,sans-serif;line-height:1.2;margin:0}
+h1,h2,h3,.num,.btn{font-family:"Baloo Bhaijaan 2",Tajawal,"Geeza Pro",Tahoma,sans-serif;line-height:1.45;margin:0}
 h1{font-size:34px;font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:18px;font-weight:700}p{margin:0}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -194,7 +194,7 @@ const box=o=>`<svg viewBox="0 0 220 170" style="width:100%;max-width:250px;margi
 const chips=(a,v,act)=>`<div class="chips">${a.map(([k,n])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('')}</div>`;
 function onboard(){
   app.className='full';$('#nav').hidden=true;
-  if(obStep===0)app.innerHTML=`<section class="hero" style="min-height:100vh;border-radius:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 30px"><h1 style="font-size:clamp(50px,16vw,72px)">المدرب علي</h1><p style="font-size:19px">تمارين رشاقة منزلية في 4 أسابيع، بلا أجهزة</p><div style="flex:1;display:grid;place-items:center;width:100%;position:relative;padding-block:14px"><div style="position:absolute;width:min(80vw,330px);aspect-ratio:1;border-radius:50%;background:#e85792"></div><div style="position:relative">${body({k:1.6,arm:['up','hip'],h:350})}</div></div><button class="btn w" data-act="ob" data-v="1" style="max-width:420px">لنبدأ</button></section>`;
+  if(obStep===0)app.innerHTML=`<section class="hero" style="min-height:100vh;border-radius:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 30px"><h1 style="font-size:clamp(50px,16vw,72px)">المدرب علي</h1><p style="font-size:19px">تمارين رشاقة منزلية في 4 أسابيع، بلا أجهزة</p><div style="flex:1;display:grid;place-items:center;width:100%;position:relative;padding-block:14px"><div style="position:absolute;width:min(80vw,330px);aspect-ratio:1;border-radius:50%;background:#ffc2d8"></div><div style="position:relative">${body({k:1.6,arm:['up','hip'],h:350})}</div></div><button class="btn w" data-act="ob" data-v="1" style="max-width:420px">لنبدأ</button></section>`;
   if(obStep===1)app.innerHTML=`<div class="wrap stack" style="padding-block:30px"><h1>البيانات الأساسية</h1><p class="soft">تُستخدم لاختيار الرسم الأقرب وضبط الخطة، وتبقى خاصة.</p>
    ${[['w','الوزن','كجم'],['h','الطول','سم'],['a','العمر','سنة']].map(([k,n,u])=>`<div class="field"><label for="i-${k}">${n}</label><input id="i-${k}" data-f="${k}" inputmode="decimal" autocomplete="off" maxlength="5" value="${esc(draft[k])}"><span>${u}</span></div>`).join('')}
    <h3>النوع</h3>${chips([['f','أنثى'],['m','ذكر']],draft.g,'sex')}
