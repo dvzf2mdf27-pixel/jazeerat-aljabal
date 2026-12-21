@@ -277,15 +277,15 @@ function gifts(){const d=doneN(),full=d>=TOTAL,r=TOTAL-d;return`<div class="wrap
   <div class="card"><div class="row"><h2 class="grow">الأوسمة</h2><b class="soft">${BADGES.filter(b=>b[3]()).length} من ${BADGES.length}</b></div><div class="badges" style="margin-top:16px">${BADGES.map(([n,c,t,f])=>`<div class="${f()?'':'off'}">${medal(c,t,f())}${n}</div>`).join('')}</div></div><p class="small soft" style="text-align:center">الجلسة 50 نقطة، والأسبوع المكتمل 100، وهدف الخطوات اليومي 20.</p>${full?`<button class="btn" data-act="again">${ic('ArrowCounterClockwise')}بدء دورة جديدة</button>`:''}</div>`}
 /* ---------- الإشعارات (OneSignal) ---------- */
 const OS_ID='7c36b2b6-3082-4ac0-b3e2-c419dc6f7ad4',home=()=>location.hash==='#push'||navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
-let OS=null,osState='',osAsked=false;
+let OS=null,osState='',osAsked=false,osBusy=false,osErr='';
 function osLoad(){if(osAsked||window.claude||!home()||!/^https/.test(location.protocol))return;osAsked=true;
   if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window)){osState='old';return}
   osState='load';window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async S=>{try{const d=location.pathname.replace(/[^/]*$/,'')+'push/';await S.init({appId:OS_ID,serviceWorkerPath:d.slice(1)+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:d},autoResubscribe:true,welcomeNotification:{disable:true}});OS=S;S.User.PushSubscription.addEventListener('change',osRead);osRead()}catch{osState='err';osShow()}});
   const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.async=true;s.onerror=()=>{osState='err';osAsked=false;osShow()};document.head.append(s)}
-const osRead=()=>{osState=Notification.permission==='denied'?'no':OS.User.PushSubscription.optedIn?'on':'off';osShow()};
+const osRead=()=>{if(!OS){osShow();return}osState=Notification.permission==='denied'?'no':OS.User.PushSubscription.optedIn?'on':'off';osShow()};
 const osShow=()=>document.querySelectorAll('.pushbox').forEach(e=>e.innerHTML=pushIn(e.dataset.full));
-function pushIn(full){const c=(p,b='')=>`<div class="card stack">${hd('BellRinging','رسائل التشجيع',p)}${b}</div>`;
-  if(!full)return osState==='off'?c('رسالة جميلة كل يوم على شاشة القفل.',`<button class="btn" data-act="pushon">${ic('BellRingingF')}تفعيل الإشعارات</button>`):'';
+function pushIn(full){const c=(p,b='')=>`<div class="card stack">${hd('BellRinging','رسائل التشجيع',p)}${b}${osErr?`<p class="small" style="color:var(--pinkText)">لم يكتمل التفعيل. الرمز: <bdi>${esc(osErr).slice(0,140)}</bdi></p>`:''}</div>`;if(osBusy)return c('جارٍ التفعيل، انتظري لحظات…');
+  if(!full)return osState==='off'||osErr?c('رسالة جميلة كل يوم على شاشة القفل.',`<button class="btn" data-act="pushon">${ic('BellRingingF')}تفعيل الإشعارات</button>`):'';
   if(window.claude)return'';if(!home())return c('تعمل بعد إضافة التطبيق إلى الشاشة الرئيسية وفتحه من الأيقونة.');
   return{old:c('هذا الجوال يحتاج iOS 16.4 أو أحدث لاستقبال الإشعارات.'),load:c('جارٍ التجهيز…'),err:c('تعذّر الاتصال بخدمة الإشعارات. أعيدي فتح التطبيق.'),no:c('الإشعارات ممنوعة. يمكن السماح بها من إعدادات الآيفون، ثم الإشعارات، ثم المدرب علي.'),on:c('مفعّلة على هذا الجوال.',`<button class="btn g" data-act="pushoff">إيقاف الإشعارات</button>`),off:c('رسالة جميلة كل يوم على شاشة القفل.',`<button class="btn" data-act="pushon">${ic('BellRingingF')}تفعيل الإشعارات</button>`)}[osState]||''}
 const pushCard=f=>`<div class="pushbox" data-full="${f?1:''}">${pushIn(f)}</div>`;
@@ -363,7 +363,10 @@ function close(){run=null;$('#play').hidden=true;$('#play').innerHTML='';try{loc
 /* ---------- الأوامر ---------- */
 let backY=0;
 const act={
-async pushon(){if(!OS)return;try{await OS.Notifications.requestPermission();if(OS.Notifications.permission)await OS.User.PushSubscription.optIn()}catch{}osRead();if(osState==='on')toast('تم تفعيل الإشعارات')},async pushoff(){try{await OS.User.PushSubscription.optOut()}catch{}osRead()},
+async pushon(){if(osBusy)return;osErr='';let ask;try{ask=Notification.requestPermission()}catch(e){osErr=String(e.message||e)}
+  osBusy=true;osShow();const T=(p,n,w)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error(w)),n))]);
+  try{const p=await T(ask,60000,'no-prompt');if(p==='granted'){if(!OS)throw new Error('sdk');await T(OS.User.PushSubscription.optIn(),25000,'optin-timeout');for(let i=0;i<20&&!(OS.User.PushSubscription.optedIn&&OS.User.PushSubscription.id);i++)await new Promise(r=>setTimeout(r,500));if(!OS.User.PushSubscription.id)osErr='no-id token:'+!!OS.User.PushSubscription.token}else if(p==='default')osErr='default'}catch(e){osErr=String(e&&e.message||e)}
+  osBusy=false;osRead();if(osState==='on'&&!osErr)toast('تم تفعيل الإشعارات')},async pushoff(){try{await OS.User.PushSubscription.optOut()}catch{}osRead()},
 meals(v){st.meals=v;askAl=true;save();render()},
 dish(v){if(v)backY=scrollY;dish=v||null;render();scrollTo(0,v?0:backY)},askal(){askAl=true;render();scrollTo(0,0)},
 avoid(v){const a=new Set(st.avoid||[]);a.has(v)?a.delete(v):a.add(v);st.avoid=[...a];askAl=true;save();render()},avoidok(){st.avoid=st.avoid||[];askAl=false;save();render();scrollTo(0,0)},
@@ -391,7 +394,7 @@ wipe(){if(!wipe){wipe=true;const y=scrollY;render();scrollTo(0,y);return}wipe=fa
 for(const g of['gesturestart','gesturechange','dblclick','contextmenu'])document.addEventListener(g,e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()},{passive:false});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b.dataset.v)});
 document.addEventListener('input',e=>{if(e.target.dataset.f)draft[e.target.dataset.f]=e.target.value;snap()});
-const VER='20261221154548';
+const VER='20261221160202';
 /* تحديث تلقائي عند فتح التطبيق أو العودة إليه */
 async function fresh(){if(window.claude||!/^http/.test(location.protocol)||run)return;try{const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VER||run||/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;if(sessionStorage.getItem('tried')===v)return;sessionStorage.setItem('tried',v);location.replace('./?v='+v)}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
