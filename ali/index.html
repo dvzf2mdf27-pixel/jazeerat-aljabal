@@ -275,24 +275,29 @@ function steps(){const t=st.steps[key()]||0,D=[6,5,4,3,2,1,0].map(n=>add(key(),-
   <div class="card stack"><div class="row"><span class="tile">${ic('Target')}</span><h3>الهدف اليومي</h3></div>${chips([4000,6000,8000,10000].map(n=>[n,fmt(n)]),st.target,'target')}</div></div>`}
 function gifts(){const d=doneN(),full=d>=TOTAL,r=TOTAL-d;return`<div class="wrap stack"><div class="top"><h1 class="grow">المكافآت</h1>${star()}</div><section class="hero" style="text-align:center"><div class="in"><h2>${full?'اكتملت الخطة كاملة':'الهدية الكبرى'}</h2><div style="margin-block:12px">${box(full&&st.opened)}</div>${full?st.opened?`<p style="font-size:21px;font-weight:700;white-space:pre-wrap">${esc(st.gift||'مبارك! 16 جلسة كاملة بالصبر والاستمرار. تستحقين هدية تختارينها بنفسك.')}</p>`:`<button class="btn w" data-act="openbox">${ic('Gift')}فتح الهدية</button>`:`<p style="font-weight:700">تُفتح بعد ${r===1?'جلسة واحدة':r===2?'جلستين':r+(r>10?' جلسة':' جلسات')}</p><div class="prog" style="margin-top:12px"><i style="width:${d/TOTAL*100}%"></i></div>`}</div></section>
   <div class="card"><div class="row"><h2 class="grow">الأوسمة</h2><b class="soft">${BADGES.filter(b=>b[3]()).length} من ${BADGES.length}</b></div><div class="badges" style="margin-top:16px">${BADGES.map(([n,c,t,f])=>`<div class="${f()?'':'off'}">${medal(c,t,f())}${n}</div>`).join('')}</div></div><p class="small soft" style="text-align:center">الجلسة 50 نقطة، والأسبوع المكتمل 100، وهدف الخطوات اليومي 20.</p>${full?`<button class="btn" data-act="again">${ic('ArrowCounterClockwise')}بدء دورة جديدة</button>`:''}</div>`}
-/* ---------- الإشعارات (OneSignal) ---------- */
-const OS_ID='7c36b2b6-3082-4ac0-b3e2-c419dc6f7ad4',home=()=>location.hash==='#push'||navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
-let OS=null,osState='',osAsked=false,osBusy=false,osErr='';
-const osLog=[],osWait=(p,n,w)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error(w)),n))]);
-/* requestPermission في مكتبة OneSignal هو الذي ينشئ الاشتراك؛ optIn وحده لا يكفي */
-async function osSub(ask){if(osBusy)return;osBusy=true;osErr='';osShow();const S=()=>OS.User.PushSubscription;
-  try{const p=await osWait(ask,60000,'no-prompt');if(p==='granted'){for(let i=0;i<40&&!OS;i++)await new Promise(r=>setTimeout(r,500));if(!OS)throw new Error('sdk-not-loaded');
-    if(!S().id||!S().token)await osWait(OS.Notifications.requestPermission(),60000,'subscribe-timeout');if(!S().optedIn)await osWait(S().optIn(),20000,'optin-timeout');
-    for(let i=0;i<40&&!S().id;i++)await new Promise(r=>setTimeout(r,500));if(!S().id)osErr='no-id, token '+(S().token?'yes':'no')}else if(p==='default')osErr='default'}
-  catch(e){osErr=String(e&&e.message||e)}
-  if(osErr)try{const g=await navigator.serviceWorker.getRegistrations(),q=[];for(const x of g)q.push((x.active?'active':x.installing?'installing':x.waiting?'waiting':'none')+(x.pushManager&&await osWait(x.pushManager.getSubscription(),3000,'t').catch(()=>0)?'+push':'-push'));osErr+=' | sw '+(q.join(',')||'0')+' | '+osLog.slice(-4).join(' / ')}catch{}
-  osBusy=false;osRead();if(osState==='on'&&!osErr)toast('تم تفعيل الإشعارات')}
-function osLoad(){if(osAsked||window.claude||!home()||!/^https/.test(location.protocol))return;osAsked=true;
-  if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window)){osState='old';return}
-  osState='load';window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async S=>{try{for(const k of['error','warn','info']){const f=console[k];console[k]=(...a)=>{osLog.push(a.map(x=>x&&x.message||(typeof x==='object'?JSON.stringify(x):String(x))).join(' ').slice(0,110));if(osLog.length>30)osLog.shift();f.apply(console,a)}}S.Debug.setLogLevel('info');const d=location.pathname.replace(/[^/]*$/,'')+'push/';await S.init({appId:OS_ID,serviceWorkerPath:d.slice(1)+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:d},autoResubscribe:true,welcomeNotification:{disable:true}});OS=S;S.User.PushSubscription.addEventListener('change',osRead);osRead();if(Notification.permission==='granted'&&!S.User.PushSubscription.id&&S.User.PushSubscription.optedIn!==false||Notification.permission==='granted'&&!S.User.PushSubscription.token)osSub(Promise.resolve('granted'))}catch{osState='err';osShow()}});
-  const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.async=true;s.onerror=()=>{osState='err';osAsked=false;osShow()};document.head.append(s)}
-const osRead=()=>{if(!OS){osShow();return}osState=Notification.permission==='denied'?'no':OS.User.PushSubscription.optedIn&&OS.User.PushSubscription.id?'on':'off';osShow()};
+/* ---------- الإشعارات: اشتراك مباشر، والإرسال من OneSignal ---------- */
+const OS_ID='7c36b2b6-3082-4ac0-b3e2-c419dc6f7ad4',VAPID='BAMWY2QH8w37VUnHkxdgGNKFHhWrS-wJZ4r_aAkOfch7rd0ilVmQSULAhZcpqyKEqUoBIZ2-E1rjq4z_jcwEvK4',OS_API='https://api.onesignal.com/apps/'+OS_ID;
+const home=()=>location.hash==='#push'||navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+let osState='',osBusy=false,osErr='',osStep='';
+const pGet=()=>{try{return JSON.parse(localStorage.getItem('ali-push'))}catch{return null}},pSet=v=>{try{v?localStorage.setItem('ali-push',JSON.stringify(v)):localStorage.removeItem('ali-push')}catch{}};
+const osWait=(p,n,w)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error(w+'-timeout')),n))]);
 const osShow=()=>document.querySelectorAll('.pushbox').forEach(e=>e.innerHTML=pushIn(e.dataset.full));
+const osRead=()=>{osState=Notification.permission==='denied'?'no':Notification.permission==='granted'&&pGet()?.id?'on':'off';osShow()};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+async function osReg(){osStep='register';const g=await osWait(navigator.serviceWorker.register('sw.js',{scope:'./'}),25000,'register');osStep='activate';
+  if(!g.active)await osWait(new Promise(ok=>{const w=g.installing||g.waiting;if(!w)return ok();w.addEventListener('statechange',()=>w.state==='activated'&&ok());if(w.state==='activated')ok()}),25000,'activate');return g}
+async function osSub(ask){if(osBusy)return;osBusy=true;osErr='';osShow();
+  try{osStep='permission';const p=await osWait(ask,60000,'permission');if(p==='granted'){const g=await osReg();osStep='subscribe';let s=await g.pushManager.getSubscription();if(!s)s=await osWait(g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64(VAPID)}),40000,'subscribe');
+    const old=pGet();if(!old?.id||old.token!==s.endpoint){osStep='save';const r=await osWait(fetch(OS_API+'/users',{method:'POST',headers:{'Content-Type':'application/json;charset=UTF-8'},body:JSON.stringify({properties:{language:'ar',timezone_id:Intl.DateTimeFormat().resolvedOptions().timeZone},identity:{},subscriptions:[{type:osType(s.endpoint),token:s.endpoint,web_auth:b64(s.getKey('auth')),web_p256:b64(s.getKey('p256dh')),enabled:true,notification_types:1,device_os:'0',device_model:navigator.platform||'iPhone',sdk:'160902'}]})}),30000,'save');
+      const x=await r.text();let j={};try{j=JSON.parse(x)}catch{}const id=j.subscriptions?.[0]?.id;if(!r.ok||!id)throw new Error(r.status+' '+x.slice(0,160));pSet({id,token:s.endpoint})}}
+    else if(p==='default')osErr='permission: default'}
+  catch(e){osErr=osStep+': '+(e?.name&&e.name!=='Error'?e.name+' ':'')+(e?.message||e)}
+  osBusy=false;osRead();if(osState==='on'&&!osErr)toast('تم تفعيل الإشعارات')}
+const osType=u=>/apple\.com/.test(u)?'SafariPush':/mozilla/.test(u)?'FirefoxPush':'ChromePush';
+async function osOff(){const p=pGet();pSet({off:true});try{const g=await navigator.serviceWorker.getRegistration('./');await(await g?.pushManager.getSubscription())?.unsubscribe()}catch{}osRead();
+  if(p?.id)try{await fetch(OS_API+'/subscriptions/'+p.id,{method:'PATCH',headers:{'Content-Type':'application/json;charset=UTF-8'},body:JSON.stringify({subscription:{enabled:false,notification_types:-2}})})}catch{}}
+function osLoad(){if(window.claude||!home()||!/^https/.test(location.protocol))return;if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window)){osState='old';osShow();return}osRead();if(Notification.permission==='granted'&&!pGet()?.off)osSub(Promise.resolve('granted'))}
 function pushIn(full){const c=(p,b='')=>`<div class="card stack">${hd('BellRinging','رسائل التشجيع',p)}${b}${osErr?`<p class="small" style="color:var(--pinkText)">لم يكتمل التفعيل. الرمز: <bdi>${esc(osErr).slice(0,520)}</bdi></p>`:''}</div>`;if(osBusy)return c('جارٍ التفعيل، انتظري لحظات…');
   if(!full)return osState==='off'||osErr?c('رسالة جميلة كل يوم على شاشة القفل.',`<button class="btn" data-act="pushon">${ic('BellRingingF')}تفعيل الإشعارات</button>`):'';
   if(window.claude)return'';if(!home())return c('تعمل بعد إضافة التطبيق إلى الشاشة الرئيسية وفتحه من الأيقونة.');
@@ -372,7 +377,7 @@ function close(){run=null;$('#play').hidden=true;$('#play').innerHTML='';try{loc
 /* ---------- الأوامر ---------- */
 let backY=0;
 const act={
-async pushon(){let ask;try{ask=Notification.requestPermission()}catch(e){ask=Promise.reject(e)}await osSub(ask)},async pushoff(){try{await OS.User.PushSubscription.optOut()}catch{}osRead()},
+async pushon(){let ask;try{ask=Notification.requestPermission()}catch(e){ask=Promise.reject(e)}await osSub(ask)},pushoff(){osOff()},
 meals(v){st.meals=v;askAl=true;save();render()},
 dish(v){if(v)backY=scrollY;dish=v||null;render();scrollTo(0,v?0:backY)},askal(){askAl=true;render();scrollTo(0,0)},
 avoid(v){const a=new Set(st.avoid||[]);a.has(v)?a.delete(v):a.add(v);st.avoid=[...a];askAl=true;save();render()},avoidok(){st.avoid=st.avoid||[];askAl=false;save();render();scrollTo(0,0)},
@@ -400,7 +405,7 @@ wipe(){if(!wipe){wipe=true;const y=scrollY;render();scrollTo(0,y);return}wipe=fa
 for(const g of['gesturestart','gesturechange','dblclick','contextmenu'])document.addEventListener(g,e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()},{passive:false});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b.dataset.v)});
 document.addEventListener('input',e=>{if(e.target.dataset.f)draft[e.target.dataset.f]=e.target.value;snap()});
-const VER='20261221160844';
+const VER='20261221161454';
 /* تحديث تلقائي عند فتح التطبيق أو العودة إليه */
 async function fresh(){if(window.claude||!/^http/.test(location.protocol)||run)return;try{const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VER||run||/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;if(sessionStorage.getItem('tried')===v)return;sessionStorage.setItem('tried',v);location.replace('./?v='+v)}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
