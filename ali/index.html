@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>المدرب علي</title>
+<!-- Google Analytics: visits only, no weight/height/age -->
+<script>
+(function(){
+  if(window.claude||location.hostname!=='dvzf2mdf27-pixel.github.io')return;
+  try{
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ENY8P7XXGM';document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config','G-ENY8P7XXGM',{page_title:'المدرب علي',content_group:'المدرب علي',allow_google_signals:false,allow_ad_personalization_signals:false});
+    if(navigator.standalone===true||matchMedia('(display-mode:standalone)').matches){
+      gtag('event','ali_home_open');
+      if(!localStorage.getItem('ali_ga_home')){localStorage.setItem('ali_ga_home','1');gtag('event','ali_install')}
+    }
+  }catch(e){}
+})();
+</script>
 <meta name="claude:search" content="Arabic home workout app for women: a four-week beginner plan of 16 sessions with drawn, moving exercises and a timer. A person enters weight, height, age and sex, picks a drawn body shape and a goal shape, follows a daily food plan with real dish photos and calories, logs daily steps and earns points, badges and a final gift. Pink, feminine look, right to left. Also a fitness tracker, step log or workout coach. تطبيق تمارين رشاقة نسائية.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -449,7 +465,7 @@ wipe(){if(!wipe){wipe=true;const y=scrollY;render();scrollTo(0,y);return}wipe=fa
 for(const g of['gesturestart','gesturechange','dblclick','contextmenu'])document.addEventListener(g,e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()},{passive:false});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b.dataset.v)});
 document.addEventListener('input',e=>{if(e.target.dataset.f)draft[e.target.dataset.f]=e.target.value;snap()});
-const VER='20261221170434';
+const VER='20261221172724';
 /* تحديث تلقائي عند فتح التطبيق أو العودة إليه */
 async function fresh(){if(window.claude||!/^http/.test(location.protocol)||run||walk?.t)return;try{const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VER||run||walk?.t||/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;if(sessionStorage.getItem('tried')===v)return;sessionStorage.setItem('tried',v);location.replace('./?v='+v)}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
